@@ -1,6 +1,9 @@
 {% extends 'base.html' %}
 
-{% block title %}Schnell — {{ service.name }}{% endblock %}
+{% block title %}{{ service.name }} | {{ site_name }}{% endblock %}
+{% block meta_description %}{{ service.short_description|truncatechars:155 }}{% endblock %}
+{% block og_title %}{{ service.name }} | {{ site_name }}{% endblock %}
+{% block og_description %}{{ service.short_description|truncatechars:155 }}{% endblock %}
 
 {% block content %}
 {% include 'includes/service_shared_styles.html' %}
@@ -583,6 +586,27 @@
         </div>
     </section>
 
+    {% if packages %}
+    <section class="single-service-other-services" aria-labelledby="packages-title">
+        <div class="services-page__container services-page__grid">
+            <hr class="single-service-separator">
+            <span class="single-service-eyebrow">Packages</span>
+            <div class="single-service-other-services__content">
+                <h2 id="packages-title" class="single-service-section-title single-service-other-services__title">Pick the result you need</h2>
+                <div class="single-service-other-services__items">
+                    {% for package in packages %}
+                        <a href="{% url 'package_detail' package.group package.slug %}" class="single-service-other-services__item">
+                            <span>{{ package.group_name }}: {{ package.name }}{% if package.price %} · {{ package.price }}{% endif %}</span>
+                            <span class="service-page-button__icon" aria-hidden="true"></span>
+                        </a>
+                    {% endfor %}
+                </div>
+                <p class="mt-6 opacity-70">Every package is tailored. Book a free call for an exact quote.</p>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
     <section class="single-service-faqs">
         <div class="services-page__container services-page__grid">
             <hr class="single-service-separator">
@@ -616,7 +640,7 @@
                         <span class="text-highlight" style="color: #9c9e94;">Reach out to us, our team will be happy to help.</span>
                     </span>
                     <a href="{% url 'contact' %}?interest={{ service.id }}" class="service-page-button single-service-faqs__footer-cta">
-                        <span>Let’s collaborate</span>
+                        <span>Book a free call</span>
                         <span class="service-page-button__icon" aria-hidden="true"></span>
                     </a>
                 </div>

@@ -4,7 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Schnell — Speed & Security{% endblock %}</title>
+    <title>{% block title %}{{ site_name }} | Grow your business digitally{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ site_description }}{% endblock %}">
+    <link rel="canonical" href="https://{{ site_domain }}{{ request.path }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site_name }}">
+    <meta property="og:title" content="{% block og_title %}{{ site_name }} | Grow your business digitally{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ site_description }}{% endblock %}">
+    <meta property="og:url" content="https://{{ site_domain }}{{ request.path }}">
+    <meta property="og:image" content="{% block og_image %}https://{{ site_domain }}{% static 'images/schnell-logo.png' %}{% endblock %}">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "{{ site_name }}", "legalName": "{{ site_legal_name }}", "url": "https://{{ site_domain }}/", "logo": "https://{{ site_domain }}{% static 'images/schnell-logo.png' %}", "areaServed": "KE", "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"}}
+    </script>
+    {% block structured_data %}{% endblock %}
     <link rel="icon" type="image/x-icon" href="{% static 'images/schnell-favicon.ico' %}">
 
     <script src="https://cdn.tailwindcss.com"></script>
@@ -632,9 +645,9 @@
 
     <header class="site-header"
             :class="{ 'is-scrolled': scrolled, 'is-open': navOpen }">
-        <a href="{% url 'home' %}" class="site-header__logo" aria-label="Schnell">
-            <img class="site-header__logo--light" src="{% static 'images/schnell-logo.png' %}" alt="Schnell">
-            <img class="site-header__logo--dark" src="{% static 'images/schnell-logo-dark-mode.png' %}" alt="Schnell">
+        <a href="{% url 'home' %}" class="site-header__logo" aria-label="{{ site_name }}">
+            <img class="site-header__logo--light" src="{% static 'images/schnell-logo.png' %}" alt="{{ site_name }}">
+            <img class="site-header__logo--dark" src="{% static 'images/schnell-logo-dark-mode.png' %}" alt="{{ site_name }}">
         </a>
 
         <div class="site-header__nav">

@@ -3,6 +3,8 @@ from .models import Service, Project, JournalPost
 from django.utils.text import slugify
 from django.contrib import messages
 from .forms import InquiryForm
+from .packages import STEPS, get_package, package_faqs, packages_for_service, related_packages
+from django.http import Http404, HttpResponse
 
 
 def home(request):
@@ -74,11 +76,11 @@ def service_detail(request, slug):
         },
         {
             'question': 'Can this service be combined with your other services?',
-            'answer': 'Yes. schnell.solutions brings software engineering, AI automation, IT infrastructure, creative production, printing, and online business development together, so related work can be handled by one team.',
+            'answer': 'Yes. Schneller Solutions brings websites, apps, AI automation, networks, security, content and online growth together, so one team delivers the whole result.',
         },
         {
             'question': 'Who is this service for?',
-            'answer': 'We work with businesses and organisations that want accessible, reliable, and innovative digital, technical, and creative solutions that simplify operations, strengthen their brand presence, and create opportunities for growth.',
+            'answer': 'Owners and managers of Kenyan businesses, hotels, event organisers and offices who want more customers, smoother operations and a brand people trust.',
         },
         {
             'question': 'How do we get started?',
@@ -94,7 +96,29 @@ def service_detail(request, slug):
         'hero_project': hero_project,
         'featured_project': hero_project,
         'faqs': faqs,
+        'packages': packages_for_service(service.slug),
     })
+
+
+def package_detail(request, group, slug):
+    package = get_package(group, slug)
+    if package is None:
+        raise Http404('No such package')
+    service = Service.objects.filter(slug=package['service_slug']).first()
+    proof = service.projects.order_by('-is_featured', '-year').first() if service else None
+    return render(request, 'package_detail.html', {
+        'package': package,
+        'service': service,
+        'proof_project': proof,
+        'steps': STEPS,
+        'faqs': package_faqs(package),
+        'related_packages': related_packages(package),
+    })
+
+
+def robots_txt(request):
+    lines = ['User-agent: *', 'Disallow: /admin/', f'Sitemap: {request.build_absolute_uri("/sitemap.xml")}']
+    return HttpResponse('\n'.join(lines) + '\n', content_type='text/plain')
 
 
 def about(request):
@@ -161,6 +185,10 @@ def contact(request):
         interest = request.GET.get('interest', '')
         if interest.isdigit() and Service.objects.filter(pk=interest).exists():
             initial['service_interest'] = interest
+        group, _, package_slug = request.GET.get('package', '').partition('/')
+        package = get_package(group, package_slug)
+        if package:
+            initial['message'] = f"I'm interested in the {package['group_name']} {package['name']} package."
         form = InquiryForm(initial=initial)
 
     return render(request, 'contact.html', {

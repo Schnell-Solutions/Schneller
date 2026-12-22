@@ -7,18 +7,18 @@
 
         <div class="home-hero__inner max-w-[90rem] relative z-10">
             <h1 class="home-hero__title text-[14vw] md:text-[13vw] leading-none md:leading-[0.85] font-extrabold tracking-tighter mb-6 md:mb-8 mt-12">
-                BUILD FAST.<br>
+                GROW ONLINE.<br>
                 STAY SECURE.
             </h1>
 
             <div class="home-hero__meta flex flex-col md:flex-row gap-6 md:gap-8 md:items-start border-t pt-6 md:pt-8 mt-4 md:mt-8">
                 <p class="home-hero__description text-lg md:text-2xl font-medium max-w-xl leading-relaxed opacity-80">
-                    We empower businesses with accessible, reliable and innovative solutions that simplify operations, strengthen their brand and create opportunities for growth.
+                    Grow your business digitally. One expert team for the websites, content, networks and security that bring you more customers. Tell us the result you need, and we deliver it.
                 </p>
 
                 <div class="home-hero__pills flex flex-wrap gap-3 md:gap-4">
-                    <span class="home-hero__pill px-3 py-1 md:px-4 md:py-1 border rounded-full text-[10px] md:text-xs font-bold uppercase whitespace-nowrap">Est. 2025</span>
-                    <span class="home-hero__pill px-3 py-1 md:px-4 md:py-1 border rounded-full text-[10px] md:text-xs font-bold uppercase whitespace-nowrap">Digital Solutions</span>
+                    <span class="home-hero__pill px-3 py-1 md:px-4 md:py-1 border rounded-full text-[10px] md:text-xs font-bold uppercase whitespace-nowrap">Nairobi, Kenya</span>
+                    <span class="home-hero__pill px-3 py-1 md:px-4 md:py-1 border rounded-full text-[10px] md:text-xs font-bold uppercase whitespace-nowrap">Results, not just services</span>
                 </div>
             </div>
         </div>
@@ -1403,7 +1403,7 @@
             <hr class="home-work__separator">
 
             <h2 class="home-work__title">
-                Schnell creates the digital systems growing organisations run on. Software, AI, infrastructure, creative production and consulting, carried by one team from direction to build, so everything we do supports the next. We partner with businesses at inflection points: together, we’ll build systems that work today and adapt to wherever the organisation goes next.
+                More enquiries, smoother operations, a brand people trust. Schneller Solutions delivers the result you need, with websites, apps, content, networks and security from one team, so nothing falls between suppliers. Here is what that looks like for our clients.
             </h2>
 
             <a href="{% url 'archive' %}" class="home-work__cta">
@@ -1452,7 +1452,7 @@
             <span class="partnerships-section__eyebrow">Our clients</span>
 
             <h2 class="partnerships-section__headline">
-                We understand the demands of organisations putting digital systems to work. We work closely with teams who need clarity, reliable delivery, and a true partner.
+                Clear timelines agreed up front, and we keep them. Every retainer comes with a monthly report on enquiries, reach or uptime, so you see what your money returns.
             </h2>
 
             <a href="{% url 'archive' %}" class="partnerships-section__cta">
@@ -1574,11 +1574,11 @@
             <hr class="home-services__separator">
 
             <h2 class="home-services__title">
-                We bring together software, AI, infrastructure, creative production and consulting, to build systems that flex as your organisation unfolds.
+                Win customers online, save hours every week, and protect what you’ve built. Pick the result you need, and we bring the right skills to deliver it.
         </h2>
 
             <a href="{% url 'services' %}" class="home-services__cta">
-                <span>Explore our services</span>
+                <span>See what we deliver</span>
                 <span class="home-services__cta-icon" aria-hidden="true"></span>
             </a>
 
@@ -1603,9 +1603,9 @@
         <div class="site-footer__inner">
             <div class="site-footer__header">
                 <div class="site-footer__header-left">
-                    <h3 class="site-footer__text">Let’s explore what’s next</h3>
+                    <h3 class="site-footer__text">Ready to grow? Book a free strategy call</h3>
                     <a href="{% url 'contact' %}" class="site-footer__cta">
-                        <span>Let’s collaborate</span>
+                        <span>Book a free call</span>
                         <span class="site-footer__cta-icon" aria-hidden="true"></span>
                     </a>
                 </div>
@@ -1625,7 +1625,7 @@
                                 <button type="submit" class="newsletter-form__submit">Subscribe</button>
                             </div>
                             <p class="newsletter-form__disclaimer">
-                                By signing up to receive emails from Schnell, you agree to our privacy note. We’re responsible with your data. Unsubscribe anytime.
+                                By signing up to receive emails from {{ site_name }}, you agree to our privacy note. We’re responsible with your data. Unsubscribe anytime.
                             </p>
                         </form>
                         <p class="newsletter-form__thanks" x-cloak x-show="sent">Thanks for subscribing. Keep an eye on your inbox.</p>
@@ -1635,8 +1635,8 @@
 
             <div class="site-footer__bottom">
                 <div class="site-footer__logo-socials">
-                    <a href="{% url 'home' %}" class="site-footer__logo" aria-label="Schnell">
-                        <img src="{% static 'images/schnell-logo.png' %}" alt="Schnell">
+                    <a href="{% url 'home' %}" class="site-footer__logo" aria-label="{{ site_name }}">
+                        <img src="{% static 'images/schnell-logo.png' %}" alt="{{ site_name }}">
                     </a>
                     <div class="site-footer__social-links">
                         <ul>
@@ -1664,7 +1664,7 @@
                         <a href="#">Privacy Policy</a>
                         <a href="{% url 'contact' %}">Contact</a>
                     </div>
-                    <div class="site-footer__copyright">© Schnell 2025. Nairobi, KE.</div>
+                    <div class="site-footer__copyright">© {% now "Y" %} {{ site_legal_name }}. Nairobi, KE.</div>
                 </div>
             </div>
         </div>

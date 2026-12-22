@@ -1,3 +1,5 @@
+from django.conf import settings
+
 from .models import Project, Service
 
 
@@ -15,4 +17,8 @@ def navigation(request):
     return {
         'nav_services': Service.objects.all(),
         'nav_featured_projects': featured,
+        'site_name': settings.SITE_NAME,
+        'site_legal_name': settings.SITE_LEGAL_NAME,
+        'site_domain': settings.SITE_DOMAIN,
+        'site_description': settings.SITE_DESCRIPTION,
     }

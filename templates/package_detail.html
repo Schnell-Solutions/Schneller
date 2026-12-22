@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ package.headline }}: {{ package.group_name }} {{ package.name }} | {{ site_name }}{% endblock %}
+{% block meta_description %}{{ package.promise }} {{ package.summary }}{% if package.price %} {{ package.price }}.{% endif %}{% endblock %}
+{% block og_title %}{{ package.group_name }} {{ package.name }} | {{ site_name }}{% endblock %}
+{% block og_description %}{{ package.promise }} {{ package.summary }}{% endblock %}
+{% block structured_data %}
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Service", "name": "{{ package.group_name|escapejs }} {{ package.name|escapejs }}", "description": "{{ package.summary|escapejs }}", "serviceType": "{{ package.group_name|escapejs }}", "areaServed": "KE", "provider": {"@type": "ProfessionalService", "name": "{{ site_name|escapejs }}", "url": "https://{{ site_domain }}/"}, "url": "https://{{ site_domain }}{{ request.path }}"}
+</script>
+{% endblock %}
+
+{% block content %}
+{% include 'includes/service_shared_styles.html' %}
+
+<main class="services-page">
+    <section class="single-service-hero">
+        <div class="services-page__container services-page__grid">
+            <span class="single-service-eyebrow">{{ package.group_name }} · {{ package.name }}</span>
+            <h1 class="single-service-hero__title">
+                {{ package.headline }}.
+                <span class="text-highlight">{{ package.promise }}</span>
+            </h1>
+            <div>
+                <p class="text-xl font-semibold">{% if package.price %}{{ package.price }}{% else %}Quoted per project{% endif %}</p>
+                <p class="opacity-70">{{ package.summary }}</p>
+                <a href="{% url 'contact' %}?{% if service %}interest={{ service.id }}&amp;{% endif %}package={{ package.group }}/{{ package.slug }}" class="service-page-button mt-6">
+                    <span>Get a quote</span>
+                    <span class="service-page-button__icon" aria-hidden="true"></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="single-service-subservices">
+        <div class="services-page__container">
+            <hr class="single-service-separator">
+            <div class="single-service-subservices__header services-page__grid">
+                <span class="single-service-eyebrow">Who it’s for</span>
+                <ul class="single-service-section-title">
+                    {% for line in package.who %}<li>{{ line }}</li>{% endfor %}
+                </ul>
+            </div>
+            <div class="single-service-subservices__content services-page__grid">
+                <div class="single-service-subservices__featured-work-items">
+                    {% if proof_project %}
+                        <a href="{% url 'project_detail' proof_project.slug %}" class="featured-work-item" aria-label="{{ proof_project.title }}">
+                            <div class="featured-work-item__feat-media">
+                                {% if proof_project.hero_image %}
+                                    <img src="{{ proof_project.hero_image.url }}" alt="{{ proof_project.title }}" loading="lazy">
+                                {% else %}
+                                    <div class="featured-work-item__fallback" style="background-color: {{ proof_project.accent_color }};"></div>
+                                {% endif %}
+                            </div>
+                            <div class="featured-work-item__content">
+                                <span class="featured-work-item__tag">Case study</span>
+                                <span class="featured-work-item__title">{{ proof_project.title }}</span>
+                            </div>
+                        </a>
+                    {% endif %}
+                </div>
+                <div class="single-service-subservices__items">
+                    <span class="single-service-eyebrow">What you get</span>
+                    {% for item in package.includes %}
+                        <div class="single-service-subservices__item">
+                            <span class="single-service-subservices__item-index">✓</span>
+                            <h3 class="single-service-subservices__item-title">{{ item }}</h3>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="single-service-subservices">
+        <div class="services-page__container">
+            <hr class="single-service-separator">
+            <div class="single-service-subservices__header services-page__grid">
+                <span class="single-service-eyebrow">How it works</span>
+                <h2 class="single-service-section-title">Four steps from first call to results.</h2>
+            </div>
+            <div class="single-service-subservices__items">
+                {% for title, text in steps %}
+                    <div class="single-service-subservices__item">
+                        <span class="single-service-subservices__item-index">(0{{ forloop.counter }})</span>
+                        <h3 class="single-service-subservices__item-title">{{ title }}: {{ text }}</h3>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="single-service-faqs">
+        <div class="services-page__container services-page__grid">
+            <hr class="single-service-separator">
+            <span class="single-service-eyebrow">Faqs</span>
+            <div class="single-service-faqs__content">
+                <h2 class="single-service-section-title">Your questions, answered.</h2>
+                <div class="faq-list" x-data="{ open: null }">
+                    {% for faq in faqs %}
+                        <div class="faq-item" :class="{ 'is-expanded': open === {{ forloop.counter0 }} }">
+                            <button type="button" class="faq-item__question"
+                                    :aria-expanded="(open === {{ forloop.counter0 }}).toString()"
+                                    @click="open = open === {{ forloop.counter0 }} ? null : {{ forloop.counter0 }}">
+                                <span class="faq-item__question-text">{{ faq.question }}</span>
+                                <span class="faq-item__icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-item__answer"><div><div class="faq-item__answer-inner"><p>{{ faq.answer }}</p></div></div></div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="single-service-faqs__footer">
+                    <span class="single-service-faqs__footer-title">
+                        Ready to start?<br>
+                        <span class="text-highlight" style="color: #9c9e94;">Every package is tailored. Book a free call for an exact quote.</span>
+                    </span>
+                    <a href="{% url 'contact' %}?{% if service %}interest={{ service.id }}&amp;{% endif %}package={{ package.group }}/{{ package.slug }}" class="service-page-button single-service-faqs__footer-cta">
+                        <span>Book a free call</span>
+                        <span class="service-page-button__icon" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% if related_packages %}
+    <section class="single-service-other-services">
+        <div class="services-page__container services-page__grid">
+            <hr class="single-service-separator">
+            <span class="single-service-eyebrow">Related packages</span>
+            <div class="single-service-other-services__content">
+                <h2 class="single-service-section-title single-service-other-services__title">You might also need</h2>
+                <div class="single-service-other-services__items">
+                    {% for other in related_packages %}
+                        <a href="{% url 'package_detail' other.group other.slug %}" class="single-service-other-services__item">
+                            <span>{{ other.group_name }}: {{ other.name }}</span>
+                            <span class="service-page-button__icon" aria-hidden="true"></span>
+                        </a>
+                    {% endfor %}
+                    {% if service %}
+                        <a href="{% url 'service_detail' service.slug %}" class="single-service-other-services__item">
+                            <span>All {{ service.name }}</span>
+                            <span class="service-page-button__icon" aria-hidden="true"></span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% include 'includes/site_footer.html' %}
+</main>
+{% endblock %}
