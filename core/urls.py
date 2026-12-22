@@ -1,5 +1,8 @@
+from django.contrib.sitemaps.views import sitemap
 from django.urls import path
+
 from . import views
+from .sitemaps import SITEMAPS
 
 urlpatterns = [
     # The Homepage
@@ -17,4 +20,11 @@ urlpatterns = [
     path('journal/', views.journal, name='journal'),
     path('journal/<slug:slug>/', views.journal_detail, name='journal_detail'),
     path('contact/', views.contact, name='contact'),
+
+    path('sitemap.xml', sitemap, {'sitemaps': SITEMAPS}, name='sitemap'),
+    path('robots.txt', views.robots_txt, name='robots_txt'),
+
+    # Package landing pages, e.g. /websites/business-site/. Keep last: the
+    # fixed prefixes above (work/, expertise/, journal/) must match first.
+    path('<slug:group>/<slug:slug>/', views.package_detail, name='package_detail'),
 ]

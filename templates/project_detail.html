@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 
-{% block title %}{{ project.title }} | Case Study{% endblock %}
+{% block title %}{{ project.title }} | Case study | {{ site_name }}{% endblock %}
+{% block meta_description %}{{ project.summary|truncatechars:155 }}{% endblock %}
+{% block og_description %}{{ project.summary|truncatechars:155 }}{% endblock %}{% block og_image %}{% if project.hero_image %}https://{{ site_domain }}{{ project.hero_image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block content %}
 {% include 'includes/service_shared_styles.html' %}

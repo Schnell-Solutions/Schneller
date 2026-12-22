@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Schnell — About Us{% endblock %}
+{% block title %}{{ site_name }} | About Us{% endblock %}
 
 {% block content %}
 {% include 'includes/service_shared_styles.html' %}
@@ -552,18 +552,18 @@
 <main class="about-page">
     <section class="about-hero">
         <div class="about-page__container">
-            <h1 class="about-hero__title">Digital, technical, and creative solutions that make a lasting difference</h1>
+            <h1 class="about-hero__title">We help Kenyan businesses win customers, run smoothly and stay secure</h1>
         </div>
     </section>
 
     <section class="about-intro">
         <div class="about-page__container about-page__grid">
             <hr class="about-separator">
-            <span class="about-eyebrow">About Schnell</span>
+            <span class="about-eyebrow">About {{ site_name }}</span>
             <div class="about-intro__content">
                 <div class="about-intro__text">
-                    <p>schnell.solutions is an integrated digital solutions, technology, and creative agency providing end-to-end services across software engineering, AI automation, IT infrastructure, creative production, printing, and online business development.</p>
-                    <p>We combine technical expertise, creative thinking, and business understanding to help organisations become more efficient, competitive, and visible in an increasingly digital economy.</p>
+                    <p>{{ site_name }} ({{ site_legal_name }}) is one team for the results growing businesses need: more enquiries from a website that works, content that fills your feed and your bookings, systems that save hours, and networks and cameras that keep you running and safe.</p>
+                    <p>We agree the outcome with you first, then bring the right skills to deliver it on a clear timeline, and we report on what changed.</p>
                 </div>
 
                 <div class="about-intro__featured-post">
@@ -596,7 +596,7 @@
     <section class="about-company">
         <div class="about-page__container about-page__grid">
             <hr class="about-separator">
-            <span class="about-eyebrow">Schnell in numbers</span>
+            <span class="about-eyebrow">{{ site_name }} in numbers</span>
             <div class="about-company__content">
                 <h2 class="about-heading">Our journey and impact</h2>
                 <div class="about-company__metrics">

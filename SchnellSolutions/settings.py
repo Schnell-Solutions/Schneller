@@ -49,6 +49,16 @@ if env_bool('USE_X_FORWARDED_PROTO', False):
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
+# Business name and domain, kept in one place (used in titles, meta tags and schema).
+SITE_NAME = 'Schneller Solutions'
+SITE_LEGAL_NAME = 'Schneller Media and Technology'
+SITE_DOMAIN = os.getenv('SITE_DOMAIN', 'schneller.solutions')
+SITE_DESCRIPTION = (
+    'Grow your business digitally with one Nairobi team for websites, apps, social media, '
+    'filming, networks and security.'
+)
+
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -58,6 +68,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
 
     'core',
 ]
