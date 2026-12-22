@@ -1,0 +1,26 @@
+<article class="journal-card" data-category="{{ post.category_slug }}">
+    <a href="{% url 'journal_detail' post.slug %}" class="journal-card__media" aria-label="Read article: {{ post.title }}">
+        {% if post.cover_video %}
+            <video muted autoplay loop playsinline
+                   poster="{% if post.cover_image %}{{ post.cover_image.url }}{% endif %}">
+                <source src="{{ post.cover_video.url }}" type="video/mp4">
+            </video>
+        {% elif post.cover_image %}
+            <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" loading="lazy">
+        {% else %}
+            <span class="journal-card__fallback" aria-hidden="true" style="background-color: {{ post.accent_color }};"></span>
+        {% endif %}
+        <span class="journal-card__cta">
+            <span class="journal-card__cta-text"><span>Read article</span></span>
+            <span class="journal-card__cta-icon" aria-hidden="true"></span>
+        </span>
+    </a>
+    <div class="journal-card__content">
+        <div class="journal-card__tags">
+            {% for tag in post.tags %}
+                <span class="journal-card__tag">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        <a href="{% url 'journal_detail' post.slug %}" class="journal-card__title">{{ post.title }}</a>
+    </div>
+</article>

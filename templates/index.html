@@ -1,0 +1,1673 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+    <header class="home-hero min-h-[65vh] md:min-h-screen flex flex-col justify-end pb-12 px-4 md:px-8 relative overflow-hidden pt-[4.875rem]">
+
+        <div class="home-hero__inner max-w-[90rem] relative z-10">
+            <h1 class="home-hero__title text-[14vw] md:text-[13vw] leading-none md:leading-[0.85] font-extrabold tracking-tighter mb-6 md:mb-8 mt-12">
+                BUILD FAST.<br>
+                STAY SECURE.
+            </h1>
+
+            <div class="home-hero__meta flex flex-col md:flex-row gap-6 md:gap-8 md:items-start border-t pt-6 md:pt-8 mt-4 md:mt-8">
+                <p class="home-hero__description text-lg md:text-2xl font-medium max-w-xl leading-relaxed opacity-80">
+                    We empower businesses with accessible, reliable and innovative solutions that simplify operations, strengthen their brand and create opportunities for growth.
+                </p>
+
+                <div class="home-hero__pills flex flex-wrap gap-3 md:gap-4">
+                    <span class="home-hero__pill px-3 py-1 md:px-4 md:py-1 border rounded-full text-[10px] md:text-xs font-bold uppercase whitespace-nowrap">Est. 2025</span>
+                    <span class="home-hero__pill px-3 py-1 md:px-4 md:py-1 border rounded-full text-[10px] md:text-xs font-bold uppercase whitespace-nowrap">Digital Solutions</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <style>
+        .home-work {
+            margin-bottom: clamp(7.75rem, 5.533rem + 7.391vw, 12rem);
+            padding: clamp(2.625rem, 1.908rem + 2.391vw, 4rem) 0 0;
+        }
+
+        .home-work__inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: flex-start;
+            column-gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            width: 100%;
+            padding: 0 var(--grid-padding-x);
+        }
+
+        .home-work__separator {
+            grid-column: 1 / -1;
+            width: 100%;
+            height: 1px;
+            margin: 0 0 clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            border: 0;
+            background: #272824;
+        }
+
+        .home-work__title {
+            margin: 0;
+            max-width: 45ch;
+            font-size: clamp(1.375rem, 0.918rem + 1.522vw, 2.25rem);
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            line-height: 1.11;
+            text-wrap: pretty;
+            color: #000;
+        }
+
+        .home-work__cta {
+            --btn-padding-x: 1em;
+            --btn-gap: 1.5rem;
+            --icon-width: 0.6em;
+            order: 100;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--btn-gap);
+            width: 100%;
+            min-height: 2.25rem;
+            margin: clamp(2.625rem, 1.908rem + 2.391vw, 4rem) 0 0;
+            padding: 0.4em var(--btn-padding-x);
+            border: 2px solid transparent;
+            border-radius: 1.5rem;
+            background: #000;
+            color: #fff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .home-work__cta-icon {
+            width: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            height: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            flex: none;
+            background: currentColor;
+            -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+            mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+        }
+
+        .home-work__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: flex-start;
+            gap: clamp(3.375rem, 2.005rem + 4.565vw, 6rem) clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            grid-column: 1 / -1;
+            margin-top: clamp(2.625rem, 1.908rem + 2.391vw, 4rem);
+        }
+
+        .home-work__grid > * {
+            min-width: 0;
+        }
+
+        .archive-item-work {
+            --media-aspect-ratio: 4 / 3;
+            position: relative;
+        }
+
+        .archive-item-work__feat-media {
+            position: relative;
+            display: flex;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            text-decoration: none;
+        }
+
+        .archive-item-work__feat-media img,
+        .archive-item-work__feat-media video,
+        .archive-item-work__fallback {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: var(--media-aspect-ratio);
+            object-fit: cover;
+            border-radius: 0.75rem;
+            background: #f0f0ef;
+            transform: scale(1);
+            transition: transform 0.2s linear;
+        }
+
+        .archive-item-work:hover .archive-item-work__feat-media img,
+        .archive-item-work:hover .archive-item-work__feat-media video,
+        .archive-item-work:focus-within .archive-item-work__feat-media img,
+        .archive-item-work:focus-within .archive-item-work__feat-media video {
+            transform: scale(1.05);
+        }
+
+        .archive-item-work__services {
+            position: absolute;
+            top: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            left: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            z-index: 10;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.25rem;
+            max-width: calc(100% - 2 * clamp(0.875rem, 0.81rem + 0.217vw, 1rem));
+        }
+
+        .archive-item-work__service,
+        .archive-item-work__result {
+            display: block;
+            width: fit-content;
+            padding: 0.65em 1em;
+            color: #000;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .archive-item-work__service {
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(0.2em);
+        }
+
+        .archive-item-work__content {
+            margin-top: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        }
+
+        .archive-item-work__title {
+            color: #000;
+            font-size: clamp(1.25rem, 0.989rem + 0.87vw, 1.75rem);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.11;
+            text-decoration: none;
+        }
+
+        .archive-item-work__description {
+            max-width: 60ch;
+            margin-top: 0.25em;
+            color: #000;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.45;
+            opacity: 0.7;
+            text-wrap: pretty;
+        }
+
+        .archive-item-work__description p {
+            margin: 0;
+        }
+
+        .archive-item-work__result {
+            margin-top: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            border-radius: 0;
+            background: #f0f0ef;
+            backdrop-filter: blur(0.2em);
+        }
+
+        @media (min-width: 768px) {
+            .home-work__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .home-work__inner {
+                grid-template-columns: repeat(12, 1fr);
+            }
+
+            .home-work__title {
+                grid-column: span 9;
+                max-width: none;
+            }
+
+            .home-work__cta {
+                order: 0;
+                width: fit-content;
+                margin: 0 0 0 auto;
+                grid-column: span 3;
+            }
+
+            .home-work__grid {
+                grid-template-columns: repeat(12, 1fr);
+            }
+
+            .home-work__grid > * {
+                grid-column: span 4;
+            }
+
+            .home-work__grid > :nth-child(-n+9):first-child {
+                grid-column: span 6;
+            }
+
+            .home-work__grid > :nth-child(-n+9):nth-child(2),
+            .home-work__grid > :nth-child(-n+9):nth-child(3) {
+                grid-column: span 3;
+            }
+
+            .home-work__grid > :first-child,
+            .home-work__grid > :nth-child(6),
+            .home-work__grid > :nth-child(8) {
+                --media-aspect-ratio: 3 / 2;
+            }
+
+            .home-work__grid > :nth-child(2) {
+                --media-aspect-ratio: 5 / 4;
+            }
+
+            .home-work__grid > :nth-child(4),
+            .home-work__grid > :nth-child(7) {
+                --media-aspect-ratio: 4 / 3;
+            }
+
+            .home-work__grid > :nth-child(3),
+            .home-work__grid > :nth-child(5),
+            .home-work__grid > :nth-child(9) {
+                --media-aspect-ratio: 1 / 1;
+            }
+        }
+
+        .partnerships-section {
+            overflow: hidden;
+            padding-bottom: clamp(3.375rem, 2.005rem + 4.565vw, 6rem);
+        }
+
+        .partnerships-section__inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: flex-start;
+            column-gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            width: 100%;
+            padding: 0 var(--grid-padding-x);
+        }
+
+        .partnerships-section__separator {
+            grid-column: 1 / -1;
+            width: 100%;
+            height: 1px;
+            margin: 0 0 clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            border: 0;
+            background: #f0f0ef;
+        }
+
+        .partnerships-section__eyebrow {
+            display: block;
+            width: fit-content;
+            margin: 0 0 1.5rem;
+            color: #77786d;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            font-weight: 500;
+            letter-spacing: -0.025em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .partnerships-section__headline {
+            margin: 0;
+            color: #000;
+            font-size: clamp(1.375rem, 0.918rem + 1.522vw, 2.25rem);
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            line-height: 1.11;
+            text-wrap: pretty;
+        }
+
+        .partnerships-section__cta {
+            --btn-padding-x: 1em;
+            --btn-gap: 1.5rem;
+            --icon-width: 0.6em;
+            order: 100;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--btn-gap);
+            width: 100%;
+            min-height: 2.25rem;
+            margin: clamp(2.625rem, 1.908rem + 2.391vw, 4rem) 0 0;
+            padding: 0.4em var(--btn-padding-x);
+            border: 2px solid transparent;
+            border-radius: 1.5rem;
+            background: #000;
+            color: #fff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .partnerships-section__cta-icon {
+            width: 1em;
+            height: 1em;
+            flex: none;
+        }
+
+        .partnerships-section__inner > * {
+            min-width: 0;
+        }
+
+        .partnerships-section__content {
+            grid-column: 1 / -1;
+            min-width: 0;
+            margin-top: clamp(4rem, 1.913rem + 6.957vw, 8rem);
+        }
+
+        .testimonials-slider-wrapper {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: flex-end;
+            column-gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            overflow: hidden;
+        }
+
+        .testimonials-slider-wrapper > * {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .testimonials-related-work-slider {
+            display: none;
+        }
+
+        .testimonial-related-work-slide {
+            position: relative;
+            display: block;
+            width: min(100%, 18.75rem);
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 0.75rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .testimonial-related-work-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.2));
+        }
+
+        .testimonial-related-work-slide__media {
+            position: absolute;
+            inset: 0;
+            transform: scale(1);
+            transition: transform 0.35s cubic-bezier(0.17, 0.17, 0.2, 1);
+        }
+
+        .testimonial-related-work-slide:hover .testimonial-related-work-slide__media,
+        .testimonial-related-work-slide:focus-within .testimonial-related-work-slide__media {
+            transform: scale(1.05);
+        }
+
+        .testimonial-related-work-slide__media img,
+        .testimonial-related-work-slide__media video,
+        .testimonial-related-work-slide__fallback {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-related-work-slide__content {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        }
+
+        .testimonial-related-work-slide__tag {
+            display: block;
+            width: fit-content;
+            padding: 0.65em 1em;
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.85);
+            color: #000;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1;
+            text-transform: uppercase;
+            backdrop-filter: blur(0.2em);
+        }
+
+        .testimonial-related-work-slide__title {
+            font-size: clamp(1.125rem, 0.995rem + 0.435vw, 1.375rem);
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .testimonials-slider {
+            position: relative;
+            border-radius: 0.75rem;
+        }
+
+        .testimonial-slide {
+            display: none;
+            flex-direction: column;
+            min-height: 26rem;
+            padding: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+            border-radius: 0.75rem;
+            background: #f0f0ef;
+            color: #000;
+        }
+
+        .testimonial-slide.is-active {
+            display: flex;
+        }
+
+        .testimonial-slide__header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: clamp(2rem, 1.739rem + 0.87vw, 2.5rem);
+            margin-bottom: clamp(4rem, 1.913rem + 6.957vw, 8rem);
+        }
+
+        .testimonial-slide__author {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            max-width: 18.75rem;
+        }
+
+        .testimonial-slide__author-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            overflow: hidden;
+            flex: none;
+            border-radius: 0.375rem;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .testimonial-slide__author-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        }
+
+        .testimonial-slide__author-name {
+            line-height: 1.4;
+        }
+
+        .testimonial-slide__author-role {
+            color: #77786d;
+            font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+        }
+
+        .testimonial-slide__logo {
+            display: flex;
+            align-items: center;
+            height: 2.25rem;
+            color: #000;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            white-space: nowrap;
+        }
+
+        .testimonial-slide__text {
+            margin: 0;
+            font-size: clamp(1.125rem, 1.06rem + 0.217vw, 1.25rem);
+            letter-spacing: -0.02em;
+            line-height: 1.35;
+        }
+
+        .testimonial-slide__footer {
+            display: flex;
+            align-items: center;
+            gap: clamp(2rem, 1.739rem + 0.87vw, 2.5rem);
+            margin-top: auto;
+            padding: clamp(1.125rem, 0.95rem + 0.58vw, 1.5rem) 6rem 0 0;
+            border-top: 1px solid #dadbd7;
+        }
+
+        .testimonial-slide__rating {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.125rem;
+            margin-right: auto;
+        }
+
+        .testimonial-slide__star {
+            display: block;
+            width: clamp(1.5rem, 1.3rem + 0.6vw, 2rem);
+            height: clamp(1.5rem, 1.3rem + 0.6vw, 2rem);
+            color: #5c5e55;
+        }
+
+        .testimonial-slide__star.is-active {
+            color: #ed1c24;
+        }
+
+        .testimonial-slide__achievement {
+            max-width: 15rem;
+        }
+
+        .testimonial-slide__achievement-title {
+            display: block;
+            font-size: clamp(1.375rem, 0.918rem + 1.522vw, 2.25rem);
+            letter-spacing: -0.04em;
+            line-height: 1.11;
+        }
+
+        .testimonial-slide__achievement-description {
+            color: #77786d;
+            font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+        }
+
+        .testimonials-slider__controls {
+            position: absolute;
+            right: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+            bottom: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 0.125rem;
+        }
+
+        .testimonials-slider__controls button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            padding: 0;
+            border: 0;
+            border-radius: 0.25rem;
+            background: #dadbd7;
+            color: #000;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .testimonials-slider__controls svg {
+            display: block;
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .testimonials-slider__control--next svg {
+            transform: rotate(180deg);
+        }
+
+        .testimonials-slider__controls button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        .partnerships-section__clients {
+            grid-column: 1 / -1;
+            margin-top: clamp(3.375rem, 2.005rem + 4.565vw, 6rem);
+        }
+
+        .clients-logos-wrapper {
+            display: flex;
+            overflow: hidden;
+            font-size: 0;
+        }
+
+        .client-logos {
+            display: flex;
+            flex-shrink: 0;
+            flex-wrap: nowrap;
+            animation: client-logo-scroll 40s linear infinite;
+        }
+
+        .client-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18.125rem;
+            margin: 0 calc(clamp(1rem, 0.739rem + 0.87vw, 1.5rem) / 2);
+            color: #000;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        @keyframes client-logo-scroll {
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-100%, 0, 0); }
+        }
+
+        @media (max-width: 1199.98px) {
+            .client-logo {
+                width: 13.75rem;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .testimonial-slide {
+                min-height: 30rem;
+                padding-bottom: clamp(4rem, 1.913rem + 6.957vw, 8rem);
+            }
+
+            .testimonial-slide__header {
+                flex-direction: column;
+                gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            }
+
+            .testimonial-slide__logo {
+                order: -1;
+            }
+
+            .testimonial-slide__footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+                padding-right: 0;
+            }
+
+            .testimonials-slider__controls {
+                left: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+                right: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+            }
+
+            .testimonials-slider__controls button {
+                flex: 1;
+            }
+
+            .client-logo {
+                width: 8.75rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .partnerships-section__inner {
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+            }
+
+            .partnerships-section__eyebrow {
+                grid-column: span 3;
+                margin-bottom: 0;
+            }
+
+            .partnerships-section__headline {
+                grid-column: span 6;
+            }
+
+            .partnerships-section__cta {
+                order: 0;
+                width: fit-content;
+                margin: 0 0 0 auto;
+                grid-column: span 3;
+            }
+
+            .testimonials-slider-wrapper {
+                grid-template-columns: repeat(12, minmax(0, 1fr));
+            }
+
+            .testimonials-related-work-slider {
+                display: block;
+                grid-column: span 3;
+            }
+
+            .testimonials-slider {
+                grid-column: span 6;
+            }
+        }
+
+        .home-services {
+            margin-bottom: clamp(2rem, 1.739rem + 0.87vw, 2.5rem);
+        }
+
+        .home-services__inner {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: flex-start;
+            column-gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            width: 100%;
+            padding: 0 var(--grid-padding-x);
+        }
+
+        .home-services__separator {
+            grid-column: 1 / -1;
+            width: 100%;
+            height: 1px;
+            margin: 0 0 clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            border: 0;
+            background: #f0f0ef;
+        }
+
+        .home-services__title {
+            margin: 0;
+            max-width: 45ch;
+            color: #000;
+            font-size: clamp(1.375rem, 0.918rem + 1.522vw, 2.25rem);
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            line-height: 1.11;
+            text-wrap: pretty;
+        }
+
+        .home-services__cta {
+            --btn-padding-x: 1em;
+            --btn-gap: 1.5rem;
+            --icon-width: 0.6em;
+            order: 100;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--btn-gap);
+            width: 100%;
+            min-height: 2.25rem;
+            margin: clamp(2.625rem, 1.908rem + 2.391vw, 4rem) 0 0;
+            padding: 0.4em var(--btn-padding-x);
+            border: 2px solid transparent;
+            border-radius: 1.5rem;
+            background: #000;
+            color: #fff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .home-services__cta-icon {
+            width: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            height: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            flex: none;
+            background: currentColor;
+            -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+            mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+        }
+
+        .home-services__cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.125rem;
+            grid-column: 1 / -1;
+            margin-top: clamp(6.25rem, 4.293rem + 6.522vw, 10rem);
+        }
+
+        .home-services__cards > * {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .service-card {
+            --cta-height: 3rem;
+            --padding: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 13.5rem;
+            overflow: clip;
+            padding: var(--padding) var(--padding) 0;
+            border-radius: 0.75rem;
+            background: #f0f0ef;
+            color: #000;
+            text-decoration: none;
+            transition: background 0.35s cubic-bezier(0.17, 0.17, 0.2, 1), border-radius 0.35s cubic-bezier(0.17, 0.17, 0.2, 1);
+        }
+
+        .service-card > * {
+            min-height: 0;
+        }
+
+        .service-card:hover,
+        .service-card:focus-visible {
+            background: #dadbd7;
+            border-radius: 0;
+        }
+
+        .service-card__title {
+            display: block;
+            margin-bottom: clamp(2rem, 1.739rem + 0.87vw, 2.5rem);
+            font-size: clamp(1.125rem, 1.06rem + 0.217vw, 1.25rem);
+            letter-spacing: -0.02em;
+            line-height: 1.35;
+        }
+
+        .service-card__content {
+            margin-top: auto;
+            font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+            line-height: 1.4;
+            opacity: 0.7;
+            transform: translateY(var(--cta-height));
+            transition: transform 0.35s cubic-bezier(0.17, 0.17, 0.2, 1), opacity 0.35s cubic-bezier(0.17, 0.17, 0.2, 1);
+        }
+
+        .service-card:hover .service-card__content,
+        .service-card:focus-visible .service-card__content {
+            opacity: 1;
+            transform: none;
+        }
+
+        .service-card__cta {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: var(--cta-height);
+            margin-top: var(--padding);
+            padding-bottom: var(--padding);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .service-card__cta-icon {
+            width: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            height: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            background: currentColor;
+            -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+            mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+        }
+
+        @media (hover: none) {
+            .service-card__content {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 1199.98px) {
+            .home-services__cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .home-services__cards {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .service-card {
+                min-height: 11.75rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .home-services__inner {
+                grid-template-columns: repeat(12, 1fr);
+            }
+
+            .home-services__title {
+                grid-column: span 9;
+                max-width: none;
+            }
+
+            .home-services__cta {
+                order: 0;
+                width: fit-content;
+                margin: 0 0 0 auto;
+                grid-column: span 3;
+            }
+        }
+
+        .site-footer {
+            background: #000;
+            color: #fff;
+            padding: clamp(2.625rem, 1.908rem + 2.391vw, 4rem) 0 clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        }
+
+        .site-footer__inner {
+            width: 100%;
+            padding: 0 var(--grid-padding-x);
+        }
+
+        .site-footer__header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: clamp(2rem, 1.739rem + 0.87vw, 2.5rem);
+            margin-bottom: clamp(6.25rem, 4.293rem + 6.522vw, 10rem);
+        }
+
+        .site-footer__text {
+            margin: 0;
+            max-width: 12ch;
+            color: #fff;
+            font-size: clamp(2.75rem, 1.38rem + 4.565vw, 5.375rem);
+            font-weight: 500;
+            letter-spacing: -0.05em;
+            line-height: 1.09;
+        }
+
+        .site-footer__cta {
+            --btn-padding-x: 1em;
+            --btn-gap: 1.5rem;
+            --icon-width: 0.6em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--btn-gap);
+            min-height: 2.25rem;
+            margin-top: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+            padding: 0.4em var(--btn-padding-x);
+            border: 2px solid transparent;
+            border-radius: 1.5rem;
+            background: #fff;
+            color: #000;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .site-footer__cta-icon {
+            width: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            height: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            flex: none;
+            background: currentColor;
+            -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+            mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+        }
+
+        .site-footer__header-left,
+        .site-footer__header-right {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .newsletter-form {
+            width: 100%;
+            max-width: min(34.375rem, 40vw);
+        }
+
+        .newsletter-form__form {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .newsletter-form__label {
+            width: 100%;
+            color: #9c9e94;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            letter-spacing: -0.03em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .newsletter-form__field {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            background: #272824;
+        }
+
+        .newsletter-form__field:focus-within {
+            background: #151513;
+        }
+
+        .newsletter-form__input {
+            flex: 1 0 0;
+            min-width: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #fff;
+            font-size: 1rem;
+            letter-spacing: -0.02em;
+            line-height: 1.5rem;
+            outline: none;
+        }
+
+        .newsletter-form__input::placeholder {
+            color: #5c5e55;
+            opacity: 1;
+        }
+
+        .newsletter-form__submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 1.75rem;
+            padding: 0.4em 1em;
+            border: 0;
+            border-radius: 1.5rem;
+            background: rgba(92, 94, 85, 0.67);
+            color: #fff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            line-height: 1;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .newsletter-form__disclaimer,
+        .newsletter-form__thanks {
+            margin: 0;
+            width: 100%;
+            color: #9c9e94;
+            font-size: 0.75rem;
+            letter-spacing: -0.02em;
+            line-height: 1.5;
+        }
+
+        .site-footer__bottom {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: flex-end;
+            gap: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+        }
+
+        .site-footer__logo-socials {
+            order: 1;
+        }
+
+        .site-footer__logo {
+            display: block;
+            color: #fff;
+            font-size: clamp(2.5rem, 8vw, 6.5rem);
+            font-weight: 600;
+            letter-spacing: -0.06em;
+            line-height: 0.9;
+            text-decoration: none;
+        }
+
+        .site-footer__social-links {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 0.75rem;
+        }
+
+        .site-footer__social-links ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .site-footer__social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            padding: 0;
+            border-radius: 9999px;
+            background: #272824;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .site-footer__social-link svg {
+            width: 1rem;
+            height: 1rem;
+            fill: currentColor;
+        }
+
+        .site-footer__legal {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+            color: #fff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+            letter-spacing: -0.03em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .site-footer__legal-menu,
+        .site-footer__copyright {
+            opacity: 0.6;
+        }
+
+        .site-footer__legal-menu {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem 1.5rem;
+        }
+
+        .site-footer__legal a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        @media (max-width: 767.98px) {
+            .site-footer__cta {
+                width: 100%;
+            }
+
+            .newsletter-form {
+                max-width: 28.125rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .site-footer__bottom {
+                grid-template-columns: repeat(12, 1fr);
+            }
+
+            .site-footer__logo-socials {
+                grid-column: span 7;
+                order: 1;
+            }
+
+            .site-footer__legal {
+                grid-column: span 5;
+            }
+
+            .site-footer__social-links {
+                justify-content: flex-end;
+            }
+        }
+
+        /* Dark homepage */
+        body:has(.home-work) {
+            background: #151513;
+            color: #fff;
+            color-scheme: dark;
+        }
+
+        body:has(.home-work) .site-header,
+        body:has(.home-work) .site-header__links a,
+        body:has(.home-work) .site-nav-toggle,
+        body:has(.home-work) .full-navigation,
+        body:has(.home-work) .full-navigation__socials a {
+            color: #fff;
+        }
+
+        body:has(.home-work) .site-header__backdrop {
+            background: rgba(21, 21, 19, 0.82);
+        }
+
+        body:has(.home-work) .site-header__cta {
+            background: #fff;
+            color: #000;
+        }
+
+        body:has(.home-work) .full-navigation {
+            background: #151513;
+        }
+
+        body:has(.home-work) .full-navigation__menu a.is-active,
+        body:has(.home-work) .full-navigation__menu a.is-active:hover,
+        body:has(.home-work) .full-navigation__submenu a.is-active,
+        body:has(.home-work) .full-navigation__submenu a.is-active:hover {
+            color: #fff;
+        }
+
+        body:has(.home-work) .full-navigation__submenu {
+            color: #9c9e94;
+        }
+
+        body:has(.home-work) .full-navigation__footer {
+            color: #9c9e94;
+        }
+
+        .home-hero__title {
+            color: #fff;
+        }
+
+        .home-hero__meta {
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .home-hero__pill {
+            border-color: rgba(255, 255, 255, 0.28);
+            color: #fff;
+        }
+
+        .home-work__title,
+        .archive-item-work__title,
+        .archive-item-work__description,
+        .partnerships-section__headline,
+        .testimonial-slide__logo,
+        .client-logo,
+        .home-services__title {
+            color: #fff;
+        }
+
+        .home-work__cta,
+        .partnerships-section__cta,
+        .home-services__cta {
+            background: #fff;
+            color: #000;
+        }
+
+        .archive-item-work__feat-media img,
+        .archive-item-work__feat-media video,
+        .archive-item-work__fallback {
+            background: #272824;
+        }
+
+        .archive-item-work__result {
+            background: #42433d;
+            color: #dadbd7;
+        }
+
+        .partnerships-section__separator,
+        .home-services__separator {
+            background: #272824;
+        }
+
+        .partnerships-section__eyebrow {
+            color: #9c9e94;
+        }
+
+        .testimonial-slide {
+            background: #272824;
+            color: #fff;
+        }
+
+        .testimonial-slide__author-role,
+        .testimonial-slide__achievement-description {
+            color: #9c9e94;
+        }
+
+        .testimonial-slide__footer {
+            border-top-color: #42433d;
+        }
+
+        .testimonials-slider__controls button {
+            background: #42433d;
+            color: #fff;
+        }
+
+        .service-card {
+            background: #272824;
+            color: #fff;
+        }
+
+        .service-card:hover,
+        .service-card:focus-visible {
+            background: #42433d;
+        }
+
+        .site-footer {
+            background: #000;
+            border-top: 1px solid #272824;
+        }
+
+        /* Light footer */
+        .site-footer {
+            background: #f0f0ef;
+            color: #151513;
+            border-top: 0;
+            border-top-left-radius: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+            border-top-right-radius: clamp(1.25rem, 0.9rem + 1.2vw, 2rem);
+        }
+
+        .site-footer__text,
+        .site-footer__logo,
+        .site-footer__legal {
+            color: #151513;
+        }
+
+        .site-footer__cta {
+            background: #000;
+            color: #fff;
+        }
+
+        .newsletter-form__label,
+        .newsletter-form__disclaimer,
+        .newsletter-form__thanks {
+            color: #5c5e55;
+        }
+
+        .newsletter-form__field {
+            background: #fff;
+        }
+
+        .newsletter-form__field:focus-within {
+            background: #fff;
+            box-shadow: 0 0 0 1px #c1c2bc;
+        }
+
+        .newsletter-form__input {
+            color: #151513;
+        }
+
+        .newsletter-form__input::placeholder {
+            color: #77786d;
+        }
+
+        .newsletter-form__submit {
+            background: #151513;
+            color: #fff;
+        }
+
+        .site-footer__social-link {
+            background: #dadbd7;
+            color: #151513;
+        }
+
+        .site-footer__social-link:hover {
+            background: #c1c2bc;
+        }
+
+        .site-footer__logo {
+            width: min(100%, 58vw);
+        }
+
+        .site-footer__logo img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media (min-width: 992px) {
+            .site-footer__logo {
+                width: min(100%, 46vw);
+            }
+        }
+
+        @media screen and (max-width: 999px) {
+            body:has(.home-work) .site-header {
+                background: #151513;
+            }
+        }
+    </style>
+
+    <section id="work" class="home-work">
+        <div class="home-work__inner">
+            <hr class="home-work__separator">
+
+            <h2 class="home-work__title">
+                Schnell creates the digital systems growing organisations run on. Software, AI, infrastructure, creative production and consulting, carried by one team from direction to build, so everything we do supports the next. We partner with businesses at inflection points: together, we’ll build systems that work today and adapt to wherever the organisation goes next.
+            </h2>
+
+            <a href="{% url 'archive' %}" class="home-work__cta">
+                <span>Explore our work</span>
+                <span class="home-work__cta-icon" aria-hidden="true"></span>
+            </a>
+
+            <div class="home-work__grid">
+                {% for project in selected_work %}
+                    <article class="archive-item-work">
+                        <a href="{% url 'project_detail' project.slug %}" class="archive-item-work__feat-media">
+                            {% if project.hero_video %}
+                                <video muted autoplay loop playsinline
+                                       poster="{% if project.hero_image %}{{ project.hero_image.url }}{% endif %}">
+                                    <source src="{{ project.hero_video.url }}" type="video/mp4">
+                                </video>
+                            {% elif project.hero_image %}
+                                <img src="{{ project.hero_image.url }}" alt="{{ project.title }}">
+                            {% else %}
+                                <div class="archive-item-work__fallback" style="background-color: {{ project.accent_color }};"></div>
+                {% endif %}
+
+                            <div class="archive-item-work__services">
+                                {% for tag in project.homepage_tags %}
+                                    <span class="archive-item-work__service">{{ tag }}</span>
+                    {% endfor %}
+            </div>
+                        </a>
+
+                        <div class="archive-item-work__content">
+                            <a href="{% url 'project_detail' project.slug %}" class="archive-item-work__title">{{ project.title }}</a>
+                            <div class="archive-item-work__description">
+                                <p>{{ project.summary }}</p>
+        </div>
+    </div>
+                    </article>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="partnerships-section" x-data="{ active: 0, count: {{ projects|length }} }">
+        <div class="partnerships-section__inner">
+            <hr class="partnerships-section__separator">
+
+            <span class="partnerships-section__eyebrow">Our clients</span>
+
+            <h2 class="partnerships-section__headline">
+                We understand the demands of organisations putting digital systems to work. We work closely with teams who need clarity, reliable delivery, and a true partner.
+            </h2>
+
+            <a href="{% url 'archive' %}" class="partnerships-section__cta">
+                <span>Our partnerships</span>
+                <svg class="partnerships-section__cta-icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16m-7-7l7 7l-7 7" />
+                </svg>
+            </a>
+
+            <div class="partnerships-section__content">
+                <div class="testimonials-slider-wrapper">
+                    <div class="testimonials-related-work-slider">
+            {% for project in projects %}
+                <a href="{% url 'project_detail' project.slug %}"
+                               class="testimonial-related-work-slide"
+                               x-show="active === {{ forloop.counter0 }}"
+                               {% if not forloop.first %}x-cloak{% endif %}>
+                                <div class="testimonial-related-work-slide__media">
+                         {% if project.hero_video %}
+                                        <video muted autoplay loop playsinline
+                                               poster="{% if project.hero_image %}{{ project.hero_image.url }}{% endif %}">
+                                    <source src="{{ project.hero_video.url }}" type="video/mp4">
+                                </video>
+                         {% elif project.hero_image %}
+                                        <img src="{{ project.hero_image.url }}" alt="{{ project.title }}">
+                         {% else %}
+                                        <div class="testimonial-related-work-slide__fallback" style="background-color: {{ project.accent_color }};"></div>
+                         {% endif %}
+                                </div>
+                                <div class="testimonial-related-work-slide__content">
+                                    <span class="testimonial-related-work-slide__tag">Case Study</span>
+                                    <span class="testimonial-related-work-slide__title">{{ project.client }}</span>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+
+                    <div class="testimonials-slider">
+                        {% for project in projects %}
+                            <article class="testimonial-slide{% if forloop.first %} is-active{% endif %}"
+                                     :class="{ 'is-active': active === {{ forloop.counter0 }} }">
+                                <div class="testimonial-slide__header">
+                                    <div class="testimonial-slide__author">
+                                        <div class="testimonial-slide__author-image" style="background-color: {{ project.accent_color }};">
+                                            {{ project.client_initial }}
+                                        </div>
+                                        <div class="testimonial-slide__author-info">
+                                            <span class="testimonial-slide__author-name">{{ project.client }}</span>
+                                            <span class="testimonial-slide__author-role">{{ project.service.name }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-slide__logo">{{ project.client }}</div>
+                                </div>
+
+                                <p class="testimonial-slide__text">{{ project.summary }}</p>
+
+                                <div class="testimonial-slide__footer">
+                                    <div class="testimonial-slide__rating" role="img" aria-label="Rated 5 out of 5 stars">
+                                        {% for star in "12345" %}
+                                            <svg class="testimonial-slide__star is-active" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path fill="currentColor" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96L12 2.5z" />
+                                            </svg>
+                                        {% endfor %}
+                        </div>
+                    </div>
+                            </article>
+                        {% endfor %}
+
+                        <div class="testimonials-slider__controls">
+                            <button type="button" class="testimonials-slider__control--previous" @click="active = Math.max(0, active - 1)" :disabled="active === 0" aria-label="Previous client">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M0 0h24v24H0z" fill="none" />
+                                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 4l-8 8l8 8" />
+                                </svg>
+                            </button>
+                            <button type="button" class="testimonials-slider__control--next" @click="active = Math.min(count - 1, active + 1)" :disabled="active === count - 1" aria-label="Next client">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M0 0h24v24H0z" fill="none" />
+                                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 4l-8 8l8 8" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+
+            <div class="partnerships-section__clients">
+                <div class="clients-logos-wrapper">
+                    <div class="client-logos">
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+            {% endfor %}
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="client-logos" aria-hidden="true">
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="home-services">
+        <div class="home-services__inner">
+            <hr class="home-services__separator">
+
+            <h2 class="home-services__title">
+                We bring together software, AI, infrastructure, creative production and consulting, to build systems that flex as your organisation unfolds.
+        </h2>
+
+            <a href="{% url 'services' %}" class="home-services__cta">
+                <span>Explore our services</span>
+                <span class="home-services__cta-icon" aria-hidden="true"></span>
+            </a>
+
+            <div class="home-services__cards">
+            {% for service in services %}
+                    <a href="{% url 'service_detail' service.slug %}" class="service-card">
+                        <span class="service-card__title">{{ service.name }}</span>
+                        <div class="service-card__content">
+                            {{ service.full_description }}
+                            <span class="service-card__cta">
+                                Explore {{ service.creative_tag }}
+                                <span class="service-card__cta-icon" aria-hidden="true"></span>
+                    </span>
+                </div>
+                    </a>
+            {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__header">
+                <div class="site-footer__header-left">
+                    <h3 class="site-footer__text">Let’s explore what’s next</h3>
+                    <a href="{% url 'contact' %}" class="site-footer__cta">
+                        <span>Let’s collaborate</span>
+                        <span class="site-footer__cta-icon" aria-hidden="true"></span>
+                    </a>
+                </div>
+
+                <div class="site-footer__header-right">
+                    <div class="newsletter-form" x-data="{ sent: false }">
+                        <form class="newsletter-form__form" @submit.prevent="sent = true" x-show="!sent">
+                            <label class="newsletter-form__label" for="footer-newsletter-email">Join our newsletter</label>
+                            <div class="newsletter-form__field">
+                                <input id="footer-newsletter-email"
+                                       class="newsletter-form__input"
+                                       type="email"
+                                       name="email"
+                                       placeholder="Email address"
+                                       autocomplete="email"
+                                       required>
+                                <button type="submit" class="newsletter-form__submit">Subscribe</button>
+                            </div>
+                            <p class="newsletter-form__disclaimer">
+                                By signing up to receive emails from Schnell, you agree to our privacy note. We’re responsible with your data. Unsubscribe anytime.
+                            </p>
+                        </form>
+                        <p class="newsletter-form__thanks" x-cloak x-show="sent">Thanks for subscribing. Keep an eye on your inbox.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <div class="site-footer__logo-socials">
+                    <a href="{% url 'home' %}" class="site-footer__logo" aria-label="Schnell">
+                        <img src="{% static 'images/schnell-logo.png' %}" alt="Schnell">
+                    </a>
+                    <div class="site-footer__social-links">
+                        <ul>
+                            <li>
+                                <a class="site-footer__social-link" href="#" aria-label="Instagram">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zM17.4 6.1a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="site-footer__social-link" href="#" aria-label="LinkedIn">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.2 0-2.54 1.72-2.54 3.49V23h-4V8.5z"/></svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="site-footer__social-link" href="#" aria-label="X">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.5l-5.09-6.66L5.8 22H2.7l7.26-8.3L1.2 2h6.66l4.6 6.09L18.9 2zm-1.14 18h1.8L6.34 3.9H4.4L17.76 20z"/></svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="site-footer__legal">
+                    <div class="site-footer__legal-menu">
+                        <a href="#">Privacy Policy</a>
+                        <a href="{% url 'contact' %}">Contact</a>
+                    </div>
+                    <div class="site-footer__copyright">© Schnell 2025. Nairobi, KE.</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+{% endblock %}

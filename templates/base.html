@@ -1,0 +1,750 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Schnell — Speed & Security{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'images/schnell-favicon.ico' %}">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    colors: {
+                        'sch-bg': '#F3F3F1',
+                        'sch-black': '#111111',
+                        'sch-red': '#ed1c24',
+                    },
+                    animation: {
+                        'marquee': 'marquee 30s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .overflow-hidden { overflow: hidden; }
+
+        html {
+            scrollbar-gutter: stable;
+            scrollbar-width: thin;
+            scrollbar-color: #5c5e55 transparent;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #5c5e55;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #77786d;
+        }
+
+        ::-webkit-scrollbar-corner {
+            background: transparent;
+        }
+
+        html:has(body.overflow-hidden) {
+            overflow: hidden;
+        }
+
+        :root {
+            --site-header-height: 3.875rem;
+            --grid-padding-x: clamp(1rem, 0.478rem + 1.739vw, 2rem);
+            --nav-remaining-height: calc(100dvh - var(--site-header-height) - 3.5rem);
+            --menu-card-height: calc(var(--nav-remaining-height) * 0.4);
+        }
+
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            color: #000;
+        }
+
+        .site-header__logo {
+            position: fixed;
+            top: 0;
+            left: var(--grid-padding-x);
+            z-index: 101;
+            display: flex;
+            align-items: center;
+            height: var(--site-header-height);
+        }
+
+        .site-header__logo img {
+            height: 2rem;
+            width: auto;
+        }
+
+        @media screen and (max-width: 999px) {
+            .site-header__logo img {
+                height: 1.5rem;
+            }
+        }
+
+        @media screen and (max-width: 359px) {
+            .site-header__logo img {
+                height: auto;
+                width: min(11.5rem, calc(100vw - 6rem));
+            }
+        }
+
+        .site-header__logo .site-header__logo--dark {
+            display: none;
+        }
+
+        body:has(.home-work) .site-header__logo .site-header__logo--light,
+        body:has(.services-page) .site-header__logo .site-header__logo--light,
+        body:has(.about-page) .site-header__logo .site-header__logo--light,
+        body:has(.work-page) .site-header__logo .site-header__logo--light,
+        body:has(.project-page) .site-header__logo .site-header__logo--light,
+        body:has(.journal-page) .site-header__logo .site-header__logo--light,
+        body:has(.journal-detail) .site-header__logo .site-header__logo--light,
+        body:has(.contact-page) .site-header__logo .site-header__logo--light {
+            display: none;
+        }
+
+        body:has(.home-work) .site-header__logo .site-header__logo--dark,
+        body:has(.services-page) .site-header__logo .site-header__logo--dark,
+        body:has(.about-page) .site-header__logo .site-header__logo--dark,
+        body:has(.work-page) .site-header__logo .site-header__logo--dark,
+        body:has(.project-page) .site-header__logo .site-header__logo--dark,
+        body:has(.journal-page) .site-header__logo .site-header__logo--dark,
+        body:has(.journal-detail) .site-header__logo .site-header__logo--dark,
+        body:has(.contact-page) .site-header__logo .site-header__logo--dark {
+            display: block;
+        }
+
+        .site-header__nav {
+            position: fixed;
+            top: 0;
+            right: var(--grid-padding-x);
+            z-index: 101;
+            display: flex;
+            align-items: center;
+            height: var(--site-header-height);
+        }
+
+        .site-header__nav-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.75rem;
+        }
+
+        .site-header__backdrop {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: rgba(245, 245, 244, 0.8);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .site-header.is-scrolled:not(.is-open) .site-header__backdrop {
+            opacity: 1;
+        }
+
+        .site-header.is-open .site-header__links,
+        .site-header.is-open .site-header__cta,
+        .site-header.is-open .site-header__backdrop {
+            display: none;
+        }
+
+        .site-header__links {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .site-header__links a {
+            display: inline-flex;
+            align-items: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+            letter-spacing: -0.03em;
+            line-height: 1;
+            padding: 0.2em 0.8em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #000;
+            transition: opacity 0.25s ease;
+        }
+
+        .site-header__links a:hover {
+            opacity: 0.5;
+        }
+
+        .site-header__links a.is-active,
+        .site-header__links a.is-active:hover {
+            opacity: 1;
+        }
+
+        .site-header__cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 2.25rem;
+            padding: 0 1rem;
+            border-radius: 1.5rem;
+            background: #000;
+            color: #fff;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .site-nav-toggle {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            width: 2rem;
+            height: 2rem;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #000;
+            cursor: pointer;
+        }
+
+        .site-nav-toggle span {
+            display: block;
+            width: 1.125rem;
+            height: 1.5px;
+            border-radius: 1px;
+            background: currentColor;
+            transition: transform 0.3s cubic-bezier(0.17, 0.17, 0.2, 1), opacity 0.2s ease;
+        }
+
+        .site-nav-toggle.is-open span:nth-child(1) {
+            transform: translateY(6.5px) rotate(45deg);
+        }
+
+        .site-nav-toggle.is-open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .site-nav-toggle.is-open span:nth-child(3) {
+            transform: translateY(-6.5px) rotate(-45deg);
+        }
+
+        .full-navigation {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            overflow-x: hidden;
+            background: #fff;
+            color: #000;
+            border-bottom-left-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+
+        .full-navigation__content {
+            height: 100%;
+            overflow: hidden;
+            padding: calc(var(--site-header-height) + 1.5rem) var(--grid-padding-x) 2rem;
+        }
+
+        .full-navigation__menu a {
+            display: inline-block;
+            width: fit-content;
+            max-width: 100%;
+            color: inherit;
+            text-decoration: none;
+            transition: opacity 0.25s ease, color 0.25s ease;
+        }
+
+        .full-navigation__menu a:hover,
+        .full-navigation__submenu a:hover {
+            opacity: 0.5;
+        }
+
+        .full-navigation__menu a.is-active,
+        .full-navigation__menu a.is-active:hover,
+        .full-navigation__submenu a.is-active,
+        .full-navigation__submenu a.is-active:hover {
+            opacity: 1;
+            color: #000;
+        }
+
+        .full-navigation__footer {
+            margin-top: auto;
+            padding-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .full-navigation__socials {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-left: auto;
+        }
+
+        .full-navigation__socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            color: #000;
+            transition: opacity 0.25s ease;
+        }
+
+        .full-navigation__socials a:hover {
+            opacity: 0.5;
+        }
+
+        .full-navigation__socials svg {
+            width: 1.1rem;
+            height: 1.1rem;
+            fill: currentColor;
+        }
+
+        .full-navigation__menu > a,
+        .full-navigation__menu-item > a {
+            font-size: clamp(1.625rem, 1.038rem + 1.957vw, 2.75rem);
+            letter-spacing: -0.04em;
+            line-height: 1.11;
+        }
+
+        .full-navigation__submenu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin: 0.5rem 0 0.25rem;
+            padding: 0;
+            list-style: none;
+            color: #77786d;
+            font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem);
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+        }
+
+        .full-navigation__featured {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            width: 90%;
+        }
+
+        .full-navigation__card {
+            position: relative;
+            display: block;
+            width: min(100%, calc(var(--menu-card-height) * 16 / 9));
+            max-width: 100%;
+            max-height: var(--menu-card-height);
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border-radius: 0.375rem;
+            background: #111;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .full-navigation__card img,
+        .full-navigation__card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .full-navigation__card::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 45%;
+            background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+            pointer-events: none;
+        }
+
+        .full-navigation__card-tag {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.55);
+            color: #000;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .full-navigation__card-meta {
+            position: absolute;
+            left: 1rem;
+            right: 1rem;
+            bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            z-index: 1;
+        }
+
+        /* Homepage hero sizing is declared here so the first paint uses the final
+           size. Tailwind's runtime stylesheet adds these utilities only after the
+           page content has been parsed, which made the title change size. */
+        .home-hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            overflow: hidden;
+            min-height: 65vh;
+            padding: 4.875rem 1rem 3rem;
+        }
+
+        .home-hero__inner {
+            position: relative;
+            z-index: 10;
+            max-width: 90rem;
+        }
+
+        .home-hero__title {
+            margin: 3rem 0 1.5rem;
+            font-size: 14vw;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.05em;
+            color: #fff;
+        }
+
+        .home-hero__meta {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .home-hero__description {
+            margin: 0;
+            max-width: 36rem;
+            font-size: 1.125rem;
+            font-weight: 500;
+            line-height: 1.625;
+            opacity: 0.8;
+        }
+
+        .home-hero__pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .home-hero__pill {
+            padding: 0.25rem 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 9999px;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1rem;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            .home-hero {
+                min-height: 100vh;
+                padding-right: 2rem;
+                padding-left: 2rem;
+            }
+
+            .home-hero__title {
+                margin-bottom: 2rem;
+                font-size: 13vw;
+                line-height: 0.85;
+            }
+
+            .home-hero__meta {
+                flex-direction: row;
+                align-items: flex-start;
+                gap: 2rem;
+                margin-top: 2rem;
+                padding-top: 2rem;
+            }
+
+            .home-hero__description {
+                font-size: 1.5rem;
+                line-height: 2rem;
+            }
+
+            .home-hero__pills {
+                gap: 1rem;
+            }
+
+            .home-hero__pill {
+                padding: 0.25rem 1rem;
+                font-size: 0.75rem;
+                line-height: 1rem;
+            }
+        }
+
+        @media screen and (max-width: 999px) {
+            .site-header {
+                background: #fff;
+                border-bottom-left-radius: 0.75rem;
+                border-bottom-right-radius: 0.75rem;
+            }
+
+            .site-header__links,
+            .site-header__cta {
+                display: none;
+            }
+
+            .site-header__nav-inner {
+                padding: 0;
+            }
+
+            .site-header__backdrop {
+                display: none;
+            }
+
+            .full-navigation__content {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                min-height: 100%;
+            }
+
+            .full-navigation__menu-wrapper {
+                flex: 1 1 auto;
+            }
+
+            .full-navigation__featured {
+                order: 2;
+                margin-top: auto;
+            }
+        }
+
+        @media screen and (min-width: 1000px) {
+            .full-navigation__content {
+                display: grid;
+                grid-template-columns: repeat(12, 1fr);
+                gap: 1.25rem;
+                padding: var(--site-header-height) 1.25rem 2rem;
+            }
+
+            .full-navigation__featured {
+                grid-column: span 6;
+                align-self: end;
+                padding-bottom: 0.25rem;
+            }
+
+            .full-navigation__menu-wrapper {
+                grid-column: 8 / -1;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                min-height: calc(100vh - var(--site-header-height) - 2rem);
+                padding: 1.5rem 0 0;
+                min-width: 0;
+            }
+        }
+
+        @media screen and (max-width: 767px) {
+            .full-navigation__featured .full-navigation__card:nth-child(n+2) {
+                display: none;
+            }
+
+            .full-navigation__card {
+                width: min(100%, calc(var(--menu-card-height) * 16 / 9));
+                max-height: var(--menu-card-height);
+            }
+        }
+
+        @media screen and (max-height: 700px) {
+            .full-navigation__featured {
+                display: none;
+            }
+
+            .full-navigation__content {
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+<body class="bg-sch-bg text-sch-black antialiased selection:bg-sch-red selection:text-white"
+      x-data="{ navOpen: false, scrolled: false }"
+      x-init="scrolled = window.scrollY > 12"
+      @scroll.window="scrolled = window.scrollY > 12"
+      @keydown.escape.window="navOpen = false"
+      :class="navOpen ? 'overflow-hidden' : ''">
+
+    <header class="site-header"
+            :class="{ 'is-scrolled': scrolled, 'is-open': navOpen }">
+        <a href="{% url 'home' %}" class="site-header__logo" aria-label="Schnell">
+            <img class="site-header__logo--light" src="{% static 'images/schnell-logo.png' %}" alt="Schnell">
+            <img class="site-header__logo--dark" src="{% static 'images/schnell-logo-dark-mode.png' %}" alt="Schnell">
+        </a>
+
+        <div class="site-header__nav">
+            <div class="site-header__nav-inner">
+                <div class="site-header__backdrop"></div>
+
+                <nav aria-label="Main Navigation">
+                    <ul class="site-header__links">
+                        <li>
+                            <a href="{% url 'archive' %}" class="{% if request.resolver_match.url_name == 'archive' or request.resolver_match.url_name == 'project_detail' %}is-active{% endif %}">Work</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'services' %}" class="{% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name == 'service_detail' %}is-active{% endif %}">Services</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">About Us</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'journal' %}" class="{% if request.resolver_match.url_name == 'journal' or request.resolver_match.url_name == 'journal_detail' %}is-active{% endif %}">Journal</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <a href="{% url 'contact' %}" class="site-header__cta">Contact</a>
+
+                <button type="button"
+                        class="site-nav-toggle"
+                        :class="navOpen ? 'is-open' : ''"
+                        aria-controls="full-navigation"
+                        :aria-label="navOpen ? 'Close menu' : 'Open menu'"
+                        :aria-expanded="navOpen.toString()"
+                        @click="navOpen = !navOpen">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="full-navigation"
+         class="full-navigation"
+         x-cloak
+         x-show="navOpen"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 -translate-y-4"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 translate-y-0"
+         x-transition:leave-end="opacity-0 -translate-y-4">
+        <div class="full-navigation__content">
+            <div class="full-navigation__featured">
+                {% for project in nav_featured_projects %}
+                    <a href="{% url 'project_detail' project.slug %}"
+                       class="full-navigation__card rounded-md"
+                       @click="navOpen = false">
+                        {% if project.hero_image %}
+                            <img src="{{ project.hero_image.url }}" alt="{{ project.title }}">
+                        {% else %}
+                            <div class="w-full h-full" style="background-color: {{ project.accent_color }};"></div>
+                        {% endif %}
+                        <span class="full-navigation__card-tag">Case Study</span>
+                        <div class="full-navigation__card-meta">
+                            <span class="text-xl md:text-2xl font-medium tracking-tight">{{ project.title }}</span>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+
+            <div class="full-navigation__menu-wrapper flex flex-col gap-10">
+                <nav class="full-navigation__menu flex flex-col gap-3" aria-label="Full Navigation">
+                    <a href="{% url 'home' %}" @click="navOpen = false" class="{% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">Home</a>
+                    <a href="{% url 'archive' %}" @click="navOpen = false" class="{% if request.resolver_match.url_name == 'archive' or request.resolver_match.url_name == 'project_detail' %}is-active{% endif %}">Work</a>
+                    <div class="full-navigation__menu-item">
+                        <a href="{% url 'services' %}" @click="navOpen = false" class="{% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name == 'service_detail' %}is-active{% endif %}">Services</a>
+                        {% if nav_services %}
+                            <ul class="full-navigation__submenu">
+                                {% for service in nav_services %}
+                                    <li>
+                                        <a href="{% url 'service_detail' service.slug %}" @click="navOpen = false">{{ service.name }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'about' %}" @click="navOpen = false" class="{% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">About Us</a>
+                    <a href="{% url 'journal' %}" @click="navOpen = false" class="{% if request.resolver_match.url_name == 'journal' or request.resolver_match.url_name == 'journal_detail' %}is-active{% endif %}">Journal</a>
+                    <a href="{% url 'contact' %}" @click="navOpen = false" class="{% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}">Contact</a>
+                </nav>
+
+                <div class="full-navigation__footer text-sm text-[#77786d]">
+                    <span>Nairobi, KE</span>
+                    <div class="full-navigation__socials">
+                        <a href="#" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.2 0-2.54 1.72-2.54 3.49V23h-4V8.5z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zM17.4 6.1a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg>
+                        </a>
+                        <a href="#" aria-label="X">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.5l-5.09-6.66L5.8 22H2.7l7.26-8.3L1.2 2h6.66l4.6 6.09L18.9 2zm-1.14 18h1.8L6.34 3.9H4.4L17.76 20z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+</html>

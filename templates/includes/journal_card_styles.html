@@ -1,0 +1,167 @@
+<style>
+    .journal-card {
+        --media-aspect-ratio: 1 / 1;
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+    }
+
+    .journal-card:nth-child(2n),
+    .journal-archive__item:nth-child(2n) .journal-card,
+    .journal-related__grid > :nth-child(2n) .journal-card {
+        --media-aspect-ratio: 449 / 522;
+    }
+
+    .journal-card__media {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        aspect-ratio: var(--media-aspect-ratio);
+        padding: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        overflow: hidden;
+        border-radius: 0.75rem;
+        background: #272824;
+        text-decoration: none;
+    }
+
+    .journal-card__media img,
+    .journal-card__media video {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+        transform: scale(1);
+        transition: transform 0.4s ease;
+    }
+
+    .journal-card:hover .journal-card__media img,
+    .journal-card:hover .journal-card__media video {
+        transform: scale(1.03);
+    }
+
+    .journal-card__fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #42433d;
+        font-size: clamp(4rem, 8vw, 8rem);
+        font-weight: 500;
+    }
+
+    .journal-card__cta {
+        position: relative;
+        z-index: 1;
+        display: inline-grid;
+        grid-template-columns: 0fr auto;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0;
+        min-height: 2rem;
+        padding: 0.4em 0.75em;
+        border-radius: 1.5rem;
+        background: rgba(255, 255, 255, 0.85);
+        color: #000;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+        font-weight: 500;
+        line-height: 1.25;
+        text-transform: uppercase;
+        backdrop-filter: blur(0.25rem);
+        transition: grid-template-columns 0.4s ease, gap 0.4s ease, background 0.3s ease;
+    }
+
+    .journal-card__cta-text {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .journal-card__cta-text > span {
+        display: block;
+    }
+
+    .journal-card__cta-icon {
+        display: block;
+        width: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        height: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+        mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+        transform: rotate(-45deg);
+        transition: transform 0.3s cubic-bezier(.17, .17, .20, 1);
+    }
+
+    .journal-card:hover .journal-card__cta,
+    .journal-card:focus-within .journal-card__cta {
+        grid-template-columns: 1fr auto;
+        gap: 1.5rem;
+        background: #fff;
+    }
+
+    .journal-card:hover .journal-card__cta-icon,
+    .journal-card:focus-within .journal-card__cta-icon {
+        transform: none;
+    }
+
+    @media (hover: none) {
+        .journal-card__cta {
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+        }
+
+        .journal-card__cta-icon {
+            transform: none;
+        }
+    }
+
+    .journal-card__content {
+        margin-top: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+    }
+
+    .journal-card__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .journal-card__tag {
+        display: block;
+        width: fit-content;
+        padding: 0.65em 1em;
+        border-radius: 1.5rem;
+        background: #272824;
+        color: #fff;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+
+    .journal-card__tag:nth-child(2n) {
+        border-radius: 0;
+    }
+
+    .journal-card__title {
+        display: block;
+        color: #fff;
+        font-size: clamp(1.25rem, 0.989rem + 0.87vw, 1.75rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.11;
+        text-decoration: none;
+        transition: color 0.25s ease;
+    }
+
+    .journal-card__title:hover {
+        color: #c1c2bc;
+    }
+</style>
+

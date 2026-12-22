@@ -1,0 +1,921 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} | Case Study{% endblock %}
+
+{% block content %}
+{% include 'includes/service_shared_styles.html' %}
+
+<style>
+    body:has(.project-page) {
+        background: #151513;
+        color: #fff;
+        color-scheme: dark;
+    }
+
+    body:has(.project-page) .site-header,
+    body:has(.project-page) .site-header__links a,
+    body:has(.project-page) .site-nav-toggle,
+    body:has(.project-page) .full-navigation,
+    body:has(.project-page) .full-navigation__socials a {
+        color: #fff;
+    }
+
+    body:has(.project-page) .site-header__backdrop {
+        background: rgba(21, 21, 19, 0.82);
+    }
+
+    body:has(.project-page) .site-header__cta {
+        background: #fff;
+        color: #000;
+    }
+
+    body:has(.project-page) .full-navigation {
+        background: #151513;
+    }
+
+    body:has(.project-page) .full-navigation__menu a.is-active,
+    body:has(.project-page) .full-navigation__menu a.is-active:hover {
+        color: #fff;
+    }
+
+    body:has(.project-page) .full-navigation__submenu,
+    body:has(.project-page) .full-navigation__footer {
+        color: #9c9e94;
+    }
+
+    @media screen and (max-width: 999px) {
+        body:has(.project-page) .site-header {
+            background: #151513;
+        }
+    }
+
+    .project-page {
+        padding-top: var(--site-header-height);
+        background: #151513;
+        color: #fff;
+    }
+
+    .project-page__container {
+        width: 100%;
+        padding: 0 var(--grid-padding-x);
+    }
+
+    .project-page__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+        column-gap: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+    }
+
+    .single-work-hero {
+        padding-top: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+    }
+
+    .single-work-hero__sidebar {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .single-work-hero__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: fit-content;
+        margin-bottom: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        color: #9c9e94;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .single-work-hero__back:hover {
+        color: #fff;
+    }
+
+    .single-work-hero__back-icon {
+        width: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        height: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+        mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+    }
+
+    .single-work-hero__website-icon {
+        width: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        height: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        background: currentColor;
+        -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+        mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAxMmgxNm0tNy03bDcgN2wtNyA3Ii8+PC9zdmc+") center / contain no-repeat;
+    }
+
+    .single-work-hero__back-icon {
+        transform: rotate(180deg);
+    }
+
+    .single-work-hero__title {
+        margin: 0;
+        font-size: clamp(1.375rem, 0.918rem + 1.522vw, 2.25rem);
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 1.11;
+    }
+
+    .single-work-hero__description {
+        margin-top: 0.75rem;
+        color: #9c9e94;
+        font-size: clamp(1.125rem, 0.995rem + 0.435vw, 1.375rem);
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+    }
+
+    .single-work-hero__description p {
+        margin: 0;
+    }
+
+    .single-work-hero__services {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        margin: clamp(1rem, 0.739rem + 0.87vw, 1.5rem) 0 clamp(3.375rem, 2.005rem + 4.565vw, 6rem);
+        padding: 0;
+        list-style: none;
+    }
+
+    .single-work-hero__services a {
+        display: block;
+        width: fit-content;
+        padding: 0.65em 1em;
+        border-radius: 1.5rem;
+        background: #272824;
+        color: #fff;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .single-work-hero__services a:nth-child(2n) {
+        border-radius: 0;
+    }
+
+    .single-work-hero__services a:hover {
+        background: #42433d;
+    }
+
+    .single-work-hero__info {
+        margin-top: auto;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+
+    .single-work-hero__info-item,
+    .single-work-hero__website {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #272824;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .single-work-hero__info-item:last-child,
+    .single-work-hero__website:last-child {
+        border-bottom: 0;
+    }
+
+    .single-work-hero__info-item-label {
+        color: #9c9e94;
+    }
+
+    .single-work-hero__info-item-value {
+        font-family: 'Manrope', sans-serif;
+        line-height: 1.3;
+        text-align: right;
+        text-transform: none;
+    }
+
+    .single-work-hero__website {
+        transition: background 0.15s, padding 0.35s, color 0.15s;
+    }
+
+    .single-work-hero__website:hover,
+    .single-work-hero__website:focus-visible {
+        padding-inline: 0.75rem;
+        background: #fff;
+        color: #000;
+    }
+
+    .single-work-hero__media {
+        position: relative;
+        margin-top: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        border-radius: 0.5rem;
+        background: #272824;
+    }
+
+    .single-work-hero__media img,
+    .single-work-hero__media video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0.5rem;
+    }
+
+    .single-work-main {
+        margin: clamp(3.375rem, 2.005rem + 4.565vw, 6rem) 0 clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+    }
+
+    .single-work-main__sidebar {
+        display: none;
+    }
+
+    .single-work-main__sidebar-row-title,
+    .flexible-layout-row__header-title {
+        display: inline-block;
+        margin: 0;
+        font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1.45;
+        cursor: pointer;
+    }
+
+    .single-work-main__sidebar-row-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        color: #9c9e94;
+        font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+        letter-spacing: -0.02em;
+        line-height: 1.5;
+        transition: grid-template-rows 0.4s ease-out, opacity 0.3s ease-out;
+    }
+
+    .single-work-main__sidebar-row.is-active .single-work-main__sidebar-row-content {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    .single-work-main__sidebar-row-content > div {
+        overflow: hidden;
+    }
+
+    .single-work-main__sidebar-row-content p,
+    .flexible-layout-row__header-content p {
+        margin: 0;
+    }
+
+    .single-work-main__sidebar-row-content--inner {
+        padding: 0.75rem 0;
+    }
+
+    .single-work-main__content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+    }
+
+    .single-work-main__content > * {
+        min-width: 0;
+    }
+
+    .flexible-layout-row {
+        display: grid;
+        gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        scroll-margin-top: calc(var(--site-header-height) + 1rem);
+    }
+
+    .flexible-layout-row__header,
+    .flexible-layout-row__header-title {
+        margin-bottom: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+    }
+
+    .flexible-layout-row__header-content {
+        margin-top: 0.5rem;
+        color: #9c9e94;
+        font-size: clamp(0.813rem, 0.78rem + 0.109vw, 0.875rem);
+        letter-spacing: -0.02em;
+        line-height: 1.5;
+    }
+
+    .flexible-layout--full_width_row .flexible-layout__media {
+        aspect-ratio: 1387 / 823;
+    }
+
+    .flexible-layout--two_columns {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+    }
+
+    .flexible-layout__media {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 683 / 838;
+        overflow: hidden;
+        border-radius: 0.5rem;
+        background: #272824;
+    }
+
+    .flexible-layout__media img,
+    .flexible-layout__media video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0.5rem;
+    }
+
+    .flexible-layout__caption {
+        margin: 0.5rem 0 0;
+        color: #9c9e94;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+    }
+
+    .single-work-outcome {
+        scroll-margin-top: calc(var(--site-header-height) + 1rem);
+    }
+
+    .outcome-media {
+        aspect-ratio: 1387 / 823;
+        margin-bottom: clamp(3.375rem, 2.005rem + 4.565vw, 6rem);
+        overflow: hidden;
+        border-radius: 0.75rem;
+        background: #272824;
+    }
+
+    .outcome-media img,
+    .outcome-media video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .outcome-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(2.625rem, 1.908rem + 2.391vw, 4rem);
+    }
+
+    .outcome-achievements {
+        display: grid;
+        gap: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+    }
+
+    .outcome-achievement {
+        display: grid;
+        grid-template-columns: 33% 1fr;
+        align-items: flex-end;
+        gap: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        padding-bottom: clamp(1.5rem, 1.239rem + 0.87vw, 2rem);
+        border-bottom: 1px solid #272824;
+    }
+
+    .outcome-achievement:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .outcome-achievement__title {
+        font-size: clamp(2.125rem, 1.016rem + 3.696vw, 4.25rem);
+        letter-spacing: -0.05em;
+        line-height: 1.09;
+        overflow-wrap: anywhere;
+    }
+
+    .outcome-achievement__description {
+        max-width: 60ch;
+        color: #9c9e94;
+        font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        letter-spacing: -0.02em;
+        line-height: 1.45;
+    }
+
+    .single-work-related-posts {
+        margin-top: clamp(6.25rem, 4.293rem + 6.522vw, 10rem);
+        padding-bottom: clamp(3.375rem, 2.005rem + 4.565vw, 6rem);
+    }
+
+    .single-work-related-posts__separator {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 1px;
+        margin: 0 0 clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        border: 0;
+        background: #272824;
+    }
+
+    .single-work-related-posts__title {
+        margin: 0;
+        color: #9c9e94;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        font-weight: 500;
+        letter-spacing: -0.025em;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+
+    .single-work-related-posts__cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        min-height: 2.25rem;
+        margin-top: clamp(2.625rem, 1.908rem + 2.391vw, 4rem);
+        padding: 0.4em 1em;
+        border-radius: 1.5rem;
+        background: #fff;
+        color: #000;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .single-work-related-posts__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+        gap: clamp(3.375rem, 2.005rem + 4.565vw, 6rem) clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        grid-column: 1 / -1;
+        margin-top: clamp(2.625rem, 1.908rem + 2.391vw, 4rem);
+    }
+
+    .archive-item-work {
+        --media-aspect-ratio: 4 / 3;
+        position: relative;
+        min-width: 0;
+    }
+
+    .archive-item-work__feat-media {
+        position: relative;
+        display: flex;
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        background: #272824;
+        text-decoration: none;
+    }
+
+    .archive-item-work__feat-media img,
+    .archive-item-work__feat-media video,
+    .archive-item-work__fallback {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: var(--media-aspect-ratio);
+        object-fit: cover;
+        border-radius: 0.75rem;
+        background: #272824;
+        transition: transform 0.2s linear;
+    }
+
+    .archive-item-work:hover .archive-item-work__feat-media img,
+    .archive-item-work:hover .archive-item-work__feat-media video {
+        transform: scale(1.05);
+    }
+
+    .archive-item-work__services {
+        position: absolute;
+        top: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        left: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        z-index: 10;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+        max-width: calc(100% - 2 * clamp(0.875rem, 0.81rem + 0.217vw, 1rem));
+    }
+
+    .archive-item-work__service,
+    .archive-item-work__result {
+        display: block;
+        width: fit-content;
+        padding: 0.65em 1em;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        text-transform: uppercase;
+    }
+
+    .archive-item-work__service {
+        border-radius: 1.5rem;
+        background: rgba(255, 255, 255, 0.75);
+        color: #000;
+    }
+
+    .archive-item-work__content {
+        margin-top: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+    }
+
+    .archive-item-work__title {
+        color: #fff;
+        font-size: clamp(1.25rem, 0.989rem + 0.87vw, 1.75rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.11;
+        text-decoration: none;
+    }
+
+    .archive-item-work__description {
+        max-width: 60ch;
+        margin-top: 0.25em;
+        color: #fff;
+        font-size: clamp(0.875rem, 0.81rem + 0.217vw, 1rem);
+        line-height: 1.45;
+        opacity: 0.7;
+    }
+
+    .archive-item-work__description p {
+        margin: 0;
+    }
+
+    .archive-item-work__result {
+        margin-top: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        background: #42433d;
+        color: #dadbd7;
+    }
+
+    @media (max-width: 767.98px) {
+        .single-work-main__sidebar-row-title,
+        .flexible-layout-row__header-title {
+            font-size: clamp(1.125rem, 0.995rem + 0.435vw, 1.375rem);
+        }
+
+        .outcome-achievement {
+            grid-template-columns: 1fr;
+        }
+
+        .flexible-layout--two_columns {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .flexible-layout--two_columns {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .single-work-related-posts__grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (min-width: 992px) {
+        .project-page__grid {
+            grid-template-columns: repeat(12, 1fr);
+        }
+
+        .single-work-hero .project-page__grid {
+            align-items: stretch;
+            min-height: calc(100vh - var(--site-header-height) - clamp(1.5rem, 1.239rem + 0.87vw, 2rem) * 2);
+        }
+
+        .single-work-hero__sidebar,
+        .single-work-main__sidebar {
+            grid-column: span 3;
+        }
+
+        .single-work-hero__media,
+        .single-work-main__content {
+            grid-column: span 9;
+        }
+
+        .single-work-hero__media {
+            margin: 0;
+            min-height: 0;
+            aspect-ratio: auto;
+        }
+
+        .single-work-hero__media img,
+        .single-work-hero__media video {
+            position: absolute;
+            inset: 0;
+        }
+
+        .single-work-main__sidebar {
+            position: sticky;
+            top: var(--site-header-height);
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding-right: clamp(1rem, 0.739rem + 0.87vw, 1.5rem);
+        }
+
+        .flexible-layout-row__header {
+            display: none;
+        }
+
+        .single-work-related-posts__title {
+            grid-column: span 9;
+        }
+
+        .single-work-related-posts__cta {
+            grid-column: span 3;
+            width: fit-content;
+            margin: 0 0 0 auto;
+        }
+
+        .single-work-related-posts__grid {
+            grid-template-columns: repeat(12, 1fr);
+        }
+
+        .single-work-related-posts__grid > * {
+            grid-column: span 4;
+        }
+
+        .single-work-related-posts__grid > :nth-child(2) {
+            --media-aspect-ratio: 1 / 1;
+        }
+
+        .single-work-related-posts__grid > :nth-child(3) {
+            --media-aspect-ratio: 3 / 2;
+        }
+    }
+</style>
+
+<main class="project-page"
+      x-data="{
+          active: 1,
+          frame: null,
+          updateActive() {
+              const sections = [...this.$el.querySelectorAll('[data-section]')];
+              if (!sections.length) return;
+
+              // Solution and outcome can have no height on desktop, because their
+              // text lives in the sidebar. Share the main content's scroll range
+              // between the sections so each one opens in order in both directions.
+              const first = sections[0].getBoundingClientRect();
+              const main = this.$el.querySelector('.single-work-main');
+              const start = first.top + window.scrollY;
+              const end = main ? main.getBoundingClientRect().bottom + window.scrollY : start;
+              const line = window.scrollY + window.innerHeight * 0.5;
+
+              let index = 0;
+              if (end > start && line > start) {
+                  const progress = Math.min((line - start) / (end - start), 0.9999);
+                  index = Math.floor(progress * sections.length);
+              }
+              if (line >= end) index = sections.length - 1;
+              index = Math.max(0, Math.min(index, sections.length - 1));
+              this.active = Number(sections[index].dataset.section);
+          },
+          scheduleUpdate() {
+              this.updateActive();
+          }
+      }"
+      x-init="updateActive()"
+      @scroll.window.passive="scheduleUpdate()"
+      @resize.window.passive="scheduleUpdate()">
+    <section class="single-work-hero">
+        <div class="project-page__container project-page__grid">
+            <div class="single-work-hero__sidebar">
+                <a class="single-work-hero__back" href="{% url 'archive' %}">
+                    <span class="single-work-hero__back-icon" aria-hidden="true"></span>
+                    Back to work
+                </a>
+                <h1 class="single-work-hero__title">{{ project.title }}</h1>
+                <div class="single-work-hero__description">
+                    <p>{{ project.summary }}</p>
+                </div>
+                <ul class="single-work-hero__services">
+                    {% for tag in project.homepage_tags %}
+                        <li>
+                            {% if forloop.first %}
+                                <a href="{% url 'service_detail' project.service.slug %}">{{ tag }}</a>
+                            {% else %}
+                                <a href="{% url 'service_detail' project.service.slug %}">{{ tag }}</a>
+                    {% endif %}
+                        </li>
+                {% endfor %}
+                </ul>
+
+                <div class="single-work-hero__info">
+                    <div class="single-work-hero__info-item">
+                        <span class="single-work-hero__info-item-label">Client</span>
+                        <span class="single-work-hero__info-item-value">{{ project.client }}</span>
+            </div>
+                    <div class="single-work-hero__info-item">
+                        <span class="single-work-hero__info-item-label">Year</span>
+                        <span class="single-work-hero__info-item-value">{{ project.year }}</span>
+                    </div>
+                    {% for key, value in project.specs.items %}
+                        <div class="single-work-hero__info-item">
+                            <span class="single-work-hero__info-item-label">{{ key }}</span>
+                            <span class="single-work-hero__info-item-value">{{ value }}</span>
+                        </div>
+                    {% endfor %}
+                    {% if project.live_link %}
+                        <a href="{{ project.live_link }}" target="_blank" rel="noopener noreferrer" class="single-work-hero__website">
+                            See live website
+                            <span class="single-work-hero__website-icon" aria-hidden="true"></span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="single-work-hero__media">
+                {% if project.hero_video %}
+                    <video muted autoplay loop playsinline poster="{% if project.hero_image %}{{ project.hero_image.url }}{% endif %}">
+                            <source src="{{ project.hero_video.url }}" type="video/mp4">
+                        </video>
+                {% elif project.hero_image %}
+                    <img src="{{ project.hero_image.url }}" alt="{{ project.title }}">
+                {% else %}
+                    <div class="single-work-hero__media" style="background-color: {{ project.accent_color }};"></div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="single-work-main">
+        <div class="project-page__container project-page__grid">
+            <div class="single-work-main__sidebar">
+                {% if project.challenge %}
+                    <div class="single-work-main__sidebar-row" :class="{ 'is-active': active === 1 }">
+                        <h2 class="single-work-main__sidebar-row-title" @click="document.getElementById('project-section-1').scrollIntoView({ behavior: 'smooth' })">Challenge</h2>
+                        <div class="single-work-main__sidebar-row-content">
+                            <div>
+                                <div class="single-work-main__sidebar-row-content--inner"><p>{{ project.challenge }}</p></div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if project.solution %}
+                    <div class="single-work-main__sidebar-row" :class="{ 'is-active': active === 2 }">
+                        <h2 class="single-work-main__sidebar-row-title" @click="document.getElementById('project-section-2').scrollIntoView({ behavior: 'smooth' })">Solution</h2>
+                        <div class="single-work-main__sidebar-row-content">
+                            <div>
+                                <div class="single-work-main__sidebar-row-content--inner"><p>{{ project.solution }}</p></div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if project.result %}
+                    <div class="single-work-main__sidebar-row" :class="{ 'is-active': active === 3 }">
+                        <h2 class="single-work-main__sidebar-row-title" @click="document.getElementById('project-section-3').scrollIntoView({ behavior: 'smooth' })">Outcome</h2>
+                        <div class="single-work-main__sidebar-row-content">
+                            <div>
+                                <div class="single-work-main__sidebar-row-content--inner"><p>{{ project.result }}</p></div>
+                            </div>
+                        </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="single-work-main__content">
+                {% if project.challenge %}
+                    <div id="project-section-1" class="flexible-layout-row" data-section="1">
+                        <div class="flexible-layout-row__header">
+                            <h2 class="flexible-layout-row__header-title">Challenge</h2>
+                            <div class="flexible-layout-row__header-content"><p>{{ project.challenge }}</p></div>
+                        </div>
+                        <div class="flexible-layout flexible-layout--full_width_row">
+                            <div class="flexible-layout__media" style="background-color: {{ project.accent_color }};">
+                                {% if project.hero_video %}
+                                    <video muted autoplay loop playsinline poster="{% if project.hero_image %}{{ project.hero_image.url }}{% endif %}">
+                                        <source src="{{ project.hero_video.url }}" type="video/mp4">
+                                    </video>
+                                {% elif project.hero_image %}
+                                    <img src="{{ project.hero_image.url }}" alt="{{ project.title }}">
+                                {% endif %}
+                            </div>
+                        </div>
+        </div>
+                {% endif %}
+
+                {% if project.solution %}
+                    <div id="project-section-2" class="flexible-layout-row" data-section="2">
+                        <div class="flexible-layout-row__header">
+                            <h2 class="flexible-layout-row__header-title">Solution</h2>
+                            <div class="flexible-layout-row__header-content"><p>{{ project.solution }}</p></div>
+        </div>
+
+                        {% if project.gallery.all %}
+                            {% if project.gallery.count == 1 %}
+                                {% for item in project.gallery.all %}
+                                    <div class="flexible-layout flexible-layout--full_width_row">
+            <div>
+                                            <div class="flexible-layout__media" style="background-color: {{ project.accent_color }};">
+                                                {% if item.video %}
+                                                    <video muted autoplay loop playsinline><source src="{{ item.video.url }}" type="video/mp4"></video>
+                                                {% elif item.image %}
+                                                    <img src="{{ item.image.url }}" alt="{{ item.caption|default:project.title }}">
+                                                {% endif %}
+            </div>
+                                            {% if item.caption %}<p class="flexible-layout__caption">{{ item.caption }}</p>{% endif %}
+            </div>
+        </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="flexible-layout flexible-layout--two_columns">
+                                    {% for item in project.gallery.all %}
+                                        <div class="flexible-layout__column">
+                                            <div class="flexible-layout__media" style="background-color: {% if forloop.counter|divisibleby:2 %}color-mix(in srgb, {{ project.accent_color }} 78%, #151513){% else %}{{ project.accent_color }}{% endif %};">
+                                                {% if item.video %}
+                                                    <video muted autoplay loop playsinline><source src="{{ item.video.url }}" type="video/mp4"></video>
+                                                {% elif item.image %}
+                                                    <img src="{{ item.image.url }}" alt="{{ item.caption|default:project.title }}">
+                                                {% endif %}
+                                            </div>
+                                            {% if item.caption %}<p class="flexible-layout__caption">{{ item.caption }}</p>{% endif %}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                </div>
+                {% endif %}
+
+                <div id="project-section-3" class="single-work-outcome" data-section="3">
+                    <div class="flexible-layout-row__header">
+                        <h2 class="flexible-layout-row__header-title">Outcome</h2>
+                        {% if project.result %}
+                            <div class="flexible-layout-row__header-content"><p>{{ project.result }}</p></div>
+            {% endif %}
+        </div>
+
+                    {% if project.homepage_achievements %}
+                    <div class="outcome-content">
+                        <div class="outcome-achievements">
+                            {% for achievement in project.homepage_achievements %}
+                                <div class="outcome-achievement">
+                                    <span class="outcome-achievement__title">{{ achievement.title }}</span>
+                                    <div class="outcome-achievement__description">{{ achievement.description }}</div>
+            </div>
+            {% endfor %}
+        </div>
+                    </div>
+                    {% endif %}
+            </div>
+            </div>
+        </div>
+    </section>
+
+    {% if related_projects %}
+        <section class="single-work-related-posts">
+            <div class="project-page__container project-page__grid">
+                <hr class="single-work-related-posts__separator">
+                <h2 class="single-work-related-posts__title">Related case studies</h2>
+                <a href="{% url 'archive' %}" class="single-work-related-posts__cta">
+                    <span>See all case studies</span>
+                    <span class="single-work-hero__website-icon" aria-hidden="true"></span>
+                </a>
+
+                <div class="single-work-related-posts__grid">
+                    {% for related in related_projects %}
+                        <article class="archive-item-work">
+                            <a href="{% url 'project_detail' related.slug %}" class="archive-item-work__feat-media">
+                                {% if related.hero_video %}
+                                    <video muted autoplay loop playsinline poster="{% if related.hero_image %}{{ related.hero_image.url }}{% endif %}">
+                                        <source src="{{ related.hero_video.url }}" type="video/mp4">
+                            </video>
+                                {% elif related.hero_image %}
+                                    <img src="{{ related.hero_image.url }}" alt="{{ related.title }}">
+                                {% else %}
+                                    <div class="archive-item-work__fallback" style="background-color: {{ related.accent_color }};"></div>
+                    {% endif %}
+                                <div class="archive-item-work__services">
+                                    {% for tag in related.homepage_tags %}
+                                        <span class="archive-item-work__service">{{ tag }}</span>
+                                    {% endfor %}
+                    </div>
+                            </a>
+                            <div class="archive-item-work__content">
+                                <a href="{% url 'project_detail' related.slug %}" class="archive-item-work__title">{{ related.title }}</a>
+                                <div class="archive-item-work__description"><p>{{ related.summary }}</p></div>
+                 </div>
+                        </article>
+                 {% endfor %}
+             </div>
+        </div>
+        </section>
+    {% endif %}
+
+    {% include 'includes/site_footer.html' %}
+</main>
+{% endblock %}

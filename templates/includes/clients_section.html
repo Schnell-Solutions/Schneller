@@ -1,0 +1,124 @@
+    <section class="partnerships-section" x-data="{ active: 0, count: {{ projects|length }} }">
+        <div class="partnerships-section__inner">
+            <hr class="partnerships-section__separator">
+
+            <span class="partnerships-section__eyebrow">Our clients</span>
+
+            <h2 class="partnerships-section__headline">
+                We understand the demands of organisations putting digital systems to work. We work closely with teams who need clarity, reliable delivery, and a true partner.
+            </h2>
+
+            <a href="{% url 'archive' %}" class="partnerships-section__cta">
+                <span>Our partnerships</span>
+                <svg class="partnerships-section__cta-icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16m-7-7l7 7l-7 7" />
+                </svg>
+            </a>
+
+            <div class="partnerships-section__content">
+                <div class="testimonials-slider-wrapper">
+                    <div class="testimonials-related-work-slider">
+                        {% for project in projects %}
+                            <a href="{% url 'project_detail' project.slug %}"
+                               class="testimonial-related-work-slide"
+                               x-show="active === {{ forloop.counter0 }}"
+                               {% if not forloop.first %}x-cloak{% endif %}>
+                                <div class="testimonial-related-work-slide__media">
+                                    {% if project.hero_video %}
+                                        <video muted autoplay loop playsinline
+                                               poster="{% if project.hero_image %}{{ project.hero_image.url }}{% endif %}">
+                                            <source src="{{ project.hero_video.url }}" type="video/mp4">
+                                        </video>
+                                    {% elif project.hero_image %}
+                                        <img src="{{ project.hero_image.url }}" alt="{{ project.title }}">
+                                    {% else %}
+                                        <div class="testimonial-related-work-slide__fallback" style="background-color: {{ project.accent_color }};"></div>
+                                    {% endif %}
+                                </div>
+                                <div class="testimonial-related-work-slide__content">
+                                    <span class="testimonial-related-work-slide__tag">Case Study</span>
+                                    <span class="testimonial-related-work-slide__title">{{ project.client }}</span>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+
+                    <div class="testimonials-slider">
+                        {% for project in projects %}
+                            <article class="testimonial-slide{% if forloop.first %} is-active{% endif %}"
+                                     :class="{ 'is-active': active === {{ forloop.counter0 }} }">
+                                <div class="testimonial-slide__header">
+                                    <div class="testimonial-slide__author">
+                                        <div class="testimonial-slide__author-image" style="background-color: {{ project.accent_color }};">
+                                            {{ project.client_initial }}
+                                        </div>
+                                        <div class="testimonial-slide__author-info">
+                                            <span class="testimonial-slide__author-name">{{ project.client }}</span>
+                                            <span class="testimonial-slide__author-role">{{ project.service.name }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-slide__logo">{{ project.client }}</div>
+                                </div>
+
+                                <p class="testimonial-slide__text">{{ project.summary }}</p>
+
+                                <div class="testimonial-slide__footer">
+                                    <div class="testimonial-slide__rating" role="img" aria-label="Rated 5 out of 5 stars">
+                                        {% for star in "12345" %}
+                                            <svg class="testimonial-slide__star is-active" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path fill="currentColor" d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96L12 2.5z" />
+                                            </svg>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </article>
+                        {% endfor %}
+
+                        <div class="testimonials-slider__controls">
+                            <button type="button" class="testimonials-slider__control--previous" @click="active = Math.max(0, active - 1)" :disabled="active === 0" aria-label="Previous client">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M0 0h24v24H0z" fill="none" />
+                                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 4l-8 8l8 8" />
+                                </svg>
+                            </button>
+                            <button type="button" class="testimonials-slider__control--next" @click="active = Math.min(count - 1, active + 1)" :disabled="active === count - 1" aria-label="Next client">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M0 0h24v24H0z" fill="none" />
+                                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 4l-8 8l8 8" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="partnerships-section__clients">
+                <div class="clients-logos-wrapper">
+                    <div class="client-logos">
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="client-logos" aria-hidden="true">
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                        {% for project in projects %}
+                            <div class="client-logo">{{ project.client }}</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+

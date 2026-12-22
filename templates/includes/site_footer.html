@@ -1,0 +1,71 @@
+{% load static %}
+    <footer id="contact" class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__header">
+                <div class="site-footer__header-left">
+                    <h3 class="site-footer__text">Let’s explore what’s next</h3>
+                    <a href="{% url 'contact' %}" class="site-footer__cta">
+                        <span>Let’s collaborate</span>
+                        <span class="site-footer__cta-icon" aria-hidden="true"></span>
+                    </a>
+                </div>
+
+                <div class="site-footer__header-right">
+                    <div class="newsletter-form" x-data="{ sent: false }">
+                        <form class="newsletter-form__form" @submit.prevent="sent = true" x-show="!sent">
+                            <label class="newsletter-form__label" for="footer-newsletter-email">Join our newsletter</label>
+                            <div class="newsletter-form__field">
+                                <input id="footer-newsletter-email"
+                                       class="newsletter-form__input"
+                                       type="email"
+                                       name="email"
+                                       placeholder="Email address"
+                                       autocomplete="email"
+                                       required>
+                                <button type="submit" class="newsletter-form__submit">Subscribe</button>
+                            </div>
+                            <p class="newsletter-form__disclaimer">
+                                By signing up to receive emails from Schnell, you agree to our privacy note. We’re responsible with your data. Unsubscribe anytime.
+                            </p>
+                        </form>
+                        <p class="newsletter-form__thanks" x-cloak x-show="sent">Thanks for subscribing. Keep an eye on your inbox.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <div class="site-footer__logo-socials">
+                    <a href="{% url 'home' %}" class="site-footer__logo" aria-label="Schnell">
+                        <img src="{% static 'images/schnell-logo.png' %}" alt="Schnell">
+                    </a>
+                    <div class="site-footer__social-links">
+                        <ul>
+                            <li>
+                                <a class="site-footer__social-link" href="#" aria-label="Instagram">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zM17.4 6.1a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="site-footer__social-link" href="#" aria-label="LinkedIn">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.6c0-1.57-.03-3.6-2.19-3.6-2.2 0-2.54 1.72-2.54 3.49V23h-4V8.5z"/></svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="site-footer__social-link" href="#" aria-label="X">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.5l-5.09-6.66L5.8 22H2.7l7.26-8.3L1.2 2h6.66l4.6 6.09L18.9 2zm-1.14 18h1.8L6.34 3.9H4.4L17.76 20z"/></svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="site-footer__legal">
+                    <div class="site-footer__legal-menu">
+                        <a href="#">Privacy Policy</a>
+                        <a href="{% url 'contact' %}">Contact</a>
+                    </div>
+                    <div class="site-footer__copyright">© Schnell 2025. Nairobi, KE.</div>
+                </div>
+            </div>
+        </div>
+    </footer>
