@@ -37,7 +37,7 @@ class PackageSitemap(Sitemap):
 
 class ProjectSitemap(Sitemap):
     def items(self):
-        return Project.objects.all()
+        return Project.objects.order_by('pk')
 
     def location(self, item):
         return reverse('project_detail', args=[item.slug])

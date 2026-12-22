@@ -1,3 +1,5 @@
+from io import StringIO
+
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
@@ -37,7 +39,7 @@ class PackageDataTests(TestCase):
 class PageTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        call_command('update_services', verbosity=0)
+        call_command('update_services', stdout=StringIO())
 
     def test_package_page_renders_with_outcome_and_quote_link(self):
         response = self.client.get(reverse('package_detail', args=['websites', 'business-site']))
