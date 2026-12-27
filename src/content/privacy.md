@@ -17,7 +17,7 @@ For anything about your data, email [info@schneller.solutions](mailto:info@schne
 
 **If we work together:** the contact, project and payment details we need to do the work.
 
-**When you visit:** our hosting company, Cloudflare, handles technical details such as your IP address and browser type to deliver the site and block abuse. We don't store your IP address with your enquiry.
+**When you visit:** our hosting company, Cloudflare, handles technical details such as your IP address and browser type to deliver the site and block abuse. It also counts page visits and measures how fast pages load, without cookies. We don't store your IP address with your enquiry.
 
 Giving us your details is your choice. We can't reply without a name and an email address.
 
