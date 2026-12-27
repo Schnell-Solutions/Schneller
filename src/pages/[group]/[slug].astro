@@ -3,8 +3,8 @@ import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import Button from '../../components/Button.astro';
-import EnquiryForm from '../../components/EnquiryForm.astro';
 import { getPackages, priceOf } from '../../content';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../schema';
 import { site } from '../../site';
 
 export async function getStaticPaths() {
@@ -25,25 +25,25 @@ const steps = [
   ['Results report', 'We show you what changed: enquiries, reach, uptime or sales.'],
 ];
 const faqs = [
-  ['How much does it cost?', `${pack.price ?? 'We quote each project after a free call'}. Every package is tailored, so ask us for an exact quote.`],
-  ['How long does it take?', 'We agree a timeline in the proposal before work starts, and we keep to it.'],
-  ['Can I combine this with other services?', `Yes. ${site.name} handles websites, content, networks and security as one team, so nothing falls between suppliers.`],
-  ['How do we get started?', 'Send us a message. We arrange a free call, listen to what you need and send a written proposal.'],
+  { q: 'How much does it cost?', a: `${pack.price ?? 'We quote each project after a free call'}. Every package is tailored, so ask us for an exact quote.` },
+  { q: 'How long does it take?', a: 'We agree a timeline in the proposal before work starts, and we keep to it.' },
+  { q: 'Can I combine this with other services?', a: `Yes. ${site.name} handles websites, content, networks and security as one team, so nothing falls between suppliers.` },
+  { q: 'How do we get started?', a: 'Send us a message. We arrange a free call, listen to what you need and send a written proposal.' },
 ];
-const schema = {
-  '@context': 'https://schema.org', '@type': 'Service', name: fullName, serviceType: family.name, description: pack.summary,
-  areaServed: 'KE', provider: { '@type': 'Organization', name: site.name, legalName: site.legalName, url: Astro.site },
-};
+const schema = [
+  serviceSchema({ name: fullName, type: family.name, description: pack.summary, path: pack.href, price: pack.price }),
+  breadcrumbSchema(['Services', '/expertise/'], [service.data.name, `/expertise/${service.id}/`], [fullName, pack.href]),
+  faqSchema(faqs),
+];
 ---
-<Base title={`${fullName} | ${site.name}`} description={description} cta={false}>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+<Base title={`${fullName} | ${site.name}`} description={description} topic={{ id: `${pack.family.id}/${pack.slug}`, name: fullName }} schema={schema}>
   <section class="landing-hero wrap">
     <div>
       <p class="label"><a href={`/expertise/${service.id}/`}>{service.data.short}</a><span>{fullName}</span></p>
       <h1 class="t1">{family.headline}</h1>
       <p class="lede">{pack.summary}</p>
       <p class="price">{priceOf(pack)}</p>
-      <div class="actions"><Button href="#enquire">Get a quote</Button><Button href="#included" variant="quiet">What you get</Button></div>
+      <div class="actions"><Button enquire>Get a quote</Button><Button href="#included" variant="quiet">What you get</Button></div>
     </div>
     <div class="landing-hero__art"><Art name={family.art} /></div>
   </section>
@@ -67,12 +67,7 @@ const schema = {
 
   <section class="section wrap split">
     <h2 class="t2">Common questions</h2>
-    <div class="faqs">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
-  </section>
-
-  <section class="section wrap split" id="enquire">
-    <div><h2 class="t2">Get a quote</h2><p class="muted">For {fullName}. Or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
-    <EnquiryForm service={`${pack.family.id}/${pack.slug}`} />
+    <div class="faqs">{faqs.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
 
   <section class="section wrap split">

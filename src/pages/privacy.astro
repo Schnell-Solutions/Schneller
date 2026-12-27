@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content, frontmatter } from '../content/privacy.md';
+---
+<Base title={`${frontmatter.title} | Schneller`} description="What personal data Schneller Media & Technologies collects, why, where it is stored, how long we keep it and how to ask for a copy or have it deleted." cta={false}>
+  <article class="wrap article">
+    <header><h1 class="t1">{frontmatter.title}</h1><p class="muted">Last updated {frontmatter.updated}</p></header>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

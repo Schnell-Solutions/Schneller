@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Button from '../../components/Button.astro';
 import PostCard from '../../components/PostCard.astro';
+import { articleSchema, breadcrumbSchema } from '../../schema';
 import { formatDate, getPosts, getServices } from '../../content';
 
 export async function getStaticPaths() {
@@ -16,8 +17,10 @@ const service = services.find((s) => s.data.article?.id === post.id) ?? services
 const rest = (await getPosts()).filter((p) => p.id !== post.id);
 const same = (p: (typeof rest)[number]) => p.data.category === data.category;
 const related = [...rest.filter(same), ...rest.filter((p) => !same(p))].slice(0, 3);
+const path = `/journal/${post.id}/`;
+const schema = [articleSchema({ ...data, path }), breadcrumbSchema(['Journal', '/journal/'], [data.title, path])];
 ---
-<Base title={`${data.title} | Schneller`} description={data.excerpt} type="article">
+<Base title={data.title.length > 48 ? data.title : `${data.title} | Schneller`} description={data.excerpt} type="article" schema={schema}>
   <article class="wrap article">
     <header>
       <p class="label"><a href="/journal/">Journal</a><span>{data.category}</span><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time></p>

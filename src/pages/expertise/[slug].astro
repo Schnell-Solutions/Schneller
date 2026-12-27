@@ -3,11 +3,10 @@ import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Art from '../../components/Art.astro';
 import Button from '../../components/Button.astro';
-import EnquiryForm from '../../components/EnquiryForm.astro';
 import PostCard from '../../components/PostCard.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import { getPackages, getServices, getWork, priceOf } from '../../content';
-import { site } from '../../site';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../schema';
 
 export async function getStaticPaths() {
   return (await getServices()).map((service) => ({ params: { slug: service.id }, props: { service } }));
@@ -19,19 +18,20 @@ const packages = (await getPackages()).filter((p) => p.family.data.service.id ==
 const families = [...new Set(packages.map((p) => p.family))];
 const article = data.article && (await getEntry(data.article));
 const others = (await getServices()).filter((s) => s.id !== service.id);
-const schema = {
-  '@context': 'https://schema.org', '@type': 'Service', name: data.name, description: data.description,
-  areaServed: 'KE', provider: { '@type': 'Organization', name: site.name, legalName: site.legalName, url: Astro.site },
-};
+const path = `/expertise/${service.id}/`;
+const schema = [
+  serviceSchema({ name: data.name, description: data.description, path }),
+  breadcrumbSchema(['Services', '/expertise/'], [data.name, path]),
+  faqSchema(data.faqs),
+];
 ---
-<Base title={`${data.name} | Schneller`} description={data.description} cta={false}>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+<Base title={`${data.name} | Schneller`} description={data.description} topic={{ id: service.id, name: data.name }} schema={schema}>
   <section class="landing-hero wrap">
     <div>
       <p class="label">{data.name}</p>
       <h1 class="t1">{data.headline}</h1>
       <p class="lede">{data.lede}</p>
-      <div class="actions"><Button href="#enquire">Talk to us</Button><Button href="#included" variant="quiet">What’s included</Button></div>
+      <div class="actions"><Button enquire>Talk to us</Button><Button href="#included" variant="quiet">What’s included</Button></div>
     </div>
     <div class="landing-hero__art"><Art name={data.art} /></div>
   </section>
@@ -77,11 +77,6 @@ const schema = {
   <section class="section wrap split">
     <h2 class="t2">Common questions</h2>
     <div class="faqs">{data.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-  </section>
-
-  <section class="section wrap split" id="enquire">
-    <div><h2 class="t2">Tell us what you’re planning</h2><p class="muted">Or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
-    <EnquiryForm service={service.id} />
   </section>
 
   <section class="section wrap split">

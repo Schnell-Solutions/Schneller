@@ -3,21 +3,17 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import WorkCard from '../components/WorkCard.astro';
 import { getServices, getWork } from '../content';
-import { site } from '../site';
+import { stages } from '../process';
+import { organisationSchema } from '../schema';
 const services = await getServices();
 const work = await getWork();
-const organisation = {
-  '@context': 'https://schema.org', '@type': 'Organization', name: site.name, legalName: site.legalName, url: Astro.site, email: site.email,
-  address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
-};
 ---
-<Base title="Schneller | Software, AI, IT and creative services in Nairobi" description="Software, AI automation, IT infrastructure, creative production and consulting for growing organisations, carried by one team in Nairobi, Kenya.">
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />
+<Base title="Schneller | Software, AI, IT and creative services in Nairobi" description="Software, AI automation, IT infrastructure, creative production and consulting for growing organisations, carried by one team in Nairobi, Kenya." schema={[organisationSchema]}>
   <section class="hero wrap">
-    <h1>Build fast<svg class="mark mark--fast" viewBox="5 6 134 77" aria-hidden="true"><use href="#ball"></use></svg><br />Stay secure<svg class="mark" viewBox="0 0 2 2" aria-hidden="true"><circle cx="1" cy="1" r="1"></circle></svg></h1>
+    <h1>Automate<br />your business<br />operations<svg class="mark mark--fast" viewBox="5 6 134 77" aria-hidden="true"><use href="#ball"></use></svg></h1>
     <div class="hero__meta">
-      <p class="lede">We empower businesses with accessible, reliable and innovative solutions that simplify operations, strengthen their brand and create opportunities for growth.</p>
-      <div class="actions"><Button href="/contact/">Start a project</Button><Button href="/expertise/" variant="quiet">See our services</Button></div>
+      <p class="lede">We build AI assistants and workflows that answer customers, send reminders and move data between your systems, then hand over to your team when it matters.</p>
+      <div class="actions"><Button enquire>Start a project</Button><Button href="/expertise/ai-solutions-workflow-automation/" variant="quiet">See AI automation</Button></div>
     </div>
   </section>
 
@@ -39,6 +35,13 @@ const organisation = {
         <li><a href={`/expertise/${s.id}/`}><h3 class="t3">{s.data.name}</h3><p>{s.data.summary}</p><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a></li>
       ))}
     </ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section__head"><h2 class="t2">You always know what happens next, from first meeting to final handoff.</h2><Button href="/process/" variant="quiet">See our process</Button></div>
+      <ol class="steps">{stages.map((s) => <li><h3>{s.title}</h3></li>)}</ol>
+    </div>
   </section>
 
   <section class="section wrap split">

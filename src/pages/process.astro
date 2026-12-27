@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { stages } from '../process';
+import { breadcrumbSchema } from '../schema';
+---
+<Base title="Our process | Schneller" description="How a project with Schneller runs, step by step: from the first exploratory meeting to proposal, design, build, testing, launch and final handoff." schema={[breadcrumbSchema(['Process', '/process/'])]}>
+  <section class="page-hero wrap">
+    <h1 class="t1">From first meeting to final handoff</h1>
+    <p class="lede">Every project follows the same eight stages, whether it is a website, an office network or a new brand. Small projects move through them in days, and larger ones take longer. You approve the proposal, the design and the finished work before we move on.</p>
+    <div class="actions"><Button enquire>Book an exploratory meeting</Button></div>
+  </section>
+
+  <section class="wrap">
+    <ol class="stages">
+      {stages.map((s) => (
+        <li>
+          <h2 class="t2">{s.title}</h2>
+          <div>
+            <p>{s.text}</p>
+            <dl><div><dt class="label">You bring</dt><dd>{s.bring}</dd></div><div><dt class="label">You get</dt><dd>{s.get}</dd></div></dl>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap split">
+    <h2 class="t2">After the handoff</h2>
+    <div class="statement">
+      <p>What we make for you is yours to run. If you would rather we looked after it, we can agree ongoing support, and you can come back to us with the next idea at any time.</p>
+      <Button href="/expertise/" variant="quiet">See our services</Button>
+    </div>
+  </section>
+</Base>

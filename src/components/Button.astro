@@ -1,6 +1,12 @@
 ---
-interface Props { href?: string; variant?: 'solid' | 'quiet' }
-const { href, variant = 'solid' } = Astro.props;
+interface Props {
+  href?: string;
+  variant?: 'solid' | 'quiet';
+  /** Opens the enquiry steps instead of following a link. */
+  enquire?: boolean;
+}
+const { href, variant = 'solid', enquire } = Astro.props;
 const Tag = href ? 'a' : 'button';
+const command = enquire ? ({ type: 'button', command: 'show-modal', commandfor: 'enquiry' } as const) : {};
 ---
-<Tag class:list={['btn', variant === 'quiet' && 'btn--quiet']} href={href} type={href ? undefined : 'submit'}><slot /><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></Tag>
+<Tag class:list={['btn', variant === 'quiet' && 'btn--quiet']} href={href} {...command}><slot /><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></Tag>

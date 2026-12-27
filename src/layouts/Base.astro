@@ -3,17 +3,22 @@ import '../styles/global.css';
 import Sprite from '../components/Sprite.astro';
 import Logo from '../components/Logo.astro';
 import Button from '../components/Button.astro';
+import EnquiryDialog from '../components/EnquiryDialog.astro';
 import { nav, site } from '../site';
 import { getServices } from '../content';
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
-  /** Hide the footer call to action on pages that already end with a form. */
+  /** Set to false to hide the footer call to action. */
   cta?: boolean;
   type?: 'website' | 'article';
+  /** What an enquiry from this page is about. */
+  topic?: { id: string; name: string };
+  /** Search data for this page, from src/schema.ts. */
+  schema?: object[];
 }
-const { title, description, noindex = false, cta = true, type = 'website' } = Astro.props;
+const { title, description, noindex = false, cta = true, type = 'website', topic, schema = [] } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 const services = await getServices();
@@ -31,12 +36,15 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <meta name="theme-color" content="#151513" />
     <meta name="color-scheme" content="dark" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Guide for AI assistants" />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
-    <slot name="head" />
+    {schema.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -74,7 +82,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
       {cta && (
         <div class="footer__cta">
           <h2 class="t1">Let’s explore what’s next</h2>
-          <Button href="/contact/">Start a project</Button>
+          <Button enquire>Start a project</Button>
         </div>
       )}
       <div class="footer__links">
@@ -82,8 +90,10 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
         <nav aria-label="Company"><h2 class="label">Company</h2>{nav.map((item) => <a href={item.href}>{item.label}</a>)}<a href="/contact/">Contact</a></nav>
         <div><h2 class="label">Get in touch</h2><a href={`mailto:${site.email}`}>{site.email}</a><p>{site.location}</p>{site.socials.map((s) => <a href={s.url} rel="me">{s.name}</a>)}</div>
       </div>
-      <div class="footer__end"><Logo /><p>© {new Date().getFullYear()} {site.legalName}</p></div>
+      <div class="footer__end"><Logo /><p>© {new Date().getFullYear()} {site.legalName} · <a href="/privacy/">Privacy policy</a></p></div>
     </footer>
+
+    <EnquiryDialog topic={topic} />
 
     <!-- Browsers that support it load the next page as soon as someone points at a link. -->
     <script is:inline type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>

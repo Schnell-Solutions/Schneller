@@ -1,0 +1,139 @@
+---
+// The enquiry, one step at a time. It is on every page and any <Button enquire> opens it.
+// Answers and scoring: src/lead-options.js. Saving: worker/leads.js.
+import { getServices } from '../content';
+import { budgets, timelines } from '../lead-options.js';
+import { site } from '../site';
+interface Props {
+  /** What this page is about. When set, the "what do you need" step is skipped. */
+  topic?: { id: string; name: string };
+}
+const { topic } = Astro.props;
+const services = topic ? [] : await getServices();
+---
+<dialog class="dialog" id="enquiry" aria-labelledby="enquiry-title">
+  <form method="post" action="/api/enquiry">
+    <header>
+      <h2 class="label" id="enquiry-title">{topic?.name ?? 'Start a project'}</h2>
+      <button class="dialog__close" type="button" command="close" commandfor="enquiry">Close</button>
+    </header>
+    <progress max="5" value="1" aria-label="Progress"></progress>
+    <input type="hidden" name="topic" value={topic?.id} />
+    {!topic && (
+      <fieldset class="chips">
+        <legend>What do you need?</legend>
+        {services.map((s) => <label class="chip"><input type="radio" name="service" value={s.id} required /><span>{s.data.name}</span></label>)}
+        <label class="chip"><input type="radio" name="service" value="not-sure" required /><span>Not sure yet</span></label>
+      </fieldset>
+    )}
+    <fieldset>
+      <legend>Where can we reach you?</legend>
+      <label class="field">Your name <input name="name" autocomplete="name" maxlength="100" required /></label>
+      <label class="field">Email address <input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+      <label class="field"><span>Phone or WhatsApp <small>(optional)</small></span> <input name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
+      <p class="hint">We save your answers from here on, so we can follow up if you don’t finish. See our <a href="/privacy/" target="_blank">privacy policy</a>.</p>
+    </fieldset>
+    <fieldset class="chips">
+      <legend>When would you like to start?</legend>
+      {Object.keys(timelines).map((t) => <label class="chip"><input type="radio" name="timeline" value={t} required /><span>{t}</span></label>)}
+    </fieldset>
+    <fieldset class="chips">
+      <legend>What budget do you have in mind?</legend>
+      {Object.keys(budgets).map((b) => <label class="chip"><input type="radio" name="budget" value={b} required /><span>{b}</span></label>)}
+    </fieldset>
+    <fieldset>
+      <legend>What would you like to achieve?</legend>
+      <label class="field">Your goals, problems or ideas <textarea name="message" rows="4" maxlength="5000" required></textarea></label>
+      <label class="field"><span>Best time for a free call <small>(optional)</small></span> <input name="call_time" maxlength="200" placeholder="Tuesday morning" /></label>
+    </fieldset>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company_url" tabindex="-1" autocomplete="off" /></label></div>
+    <p class="dialog__error" role="alert" hidden></p>
+    <footer>
+      <button class="btn btn--quiet" type="button" data-back hidden>Back</button>
+      <button class="btn" type="submit">Send request</button>
+    </footer>
+  </form>
+</dialog>
+<script is:inline define:vars={{ email: site.email }}>
+  // Without this script the same form opens with every step showing, and still sends.
+  const dialog = document.getElementById('enquiry');
+  const form = dialog.querySelector('form');
+  const [back, next] = form.querySelectorAll('footer button');
+  const problem = form.querySelector('[role=alert]');
+  const steps = [...form.querySelectorAll('fieldset')];
+  const ref = crypto.randomUUID();
+  let at = 0;
+  form.noValidate = true;
+
+  const show = (step) => {
+    at = step;
+    steps.forEach((s, i) => (s.hidden = i !== at));
+    back.hidden = !at;
+    problem.hidden = true;
+    next.textContent = at === steps.length - 1 ? 'Send request' : 'Continue';
+    const bar = form.querySelector('progress');
+    bar.max = steps.length;
+    bar.value = at + 1;
+    if (dialog.open) (steps[at].querySelector(':checked') || steps[at].querySelector('input, textarea')).focus();
+  };
+  const open = () => {
+    if (!dialog.open) dialog.showModal();
+    show(at);
+  };
+
+  // Resolves to true when it is fine to move on. A failed save only stops people on the last step or for a mistake they can fix.
+  const save = async (last) => {
+    const body = new FormData(form);
+    body.set('ref', ref);
+    if (!last) body.set('partial', '1');
+    let error = `We couldn’t send your request. Check your connection and try again, or email ${email}.`, field;
+    try {
+      const response = await fetch(form.action, { method: 'POST', body, headers: { Accept: 'application/json' }, keepalive: true });
+      if (response.ok) return true;
+      ({ error, field } = await response.json());
+    } catch {}
+    if (!last && !field) return true;
+    if (field) show(steps.findIndex((s) => s.contains(form.elements[field])));
+    problem.textContent = error;
+    problem.hidden = false;
+    if (field) form.elements[field].focus();
+    return false;
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (next.disabled || ![...steps[at].elements].every((input) => input.reportValidity())) return;
+    const last = at === steps.length - 1;
+    const wait = last || steps[at].contains(form.elements.email);
+    next.disabled = true;
+    const saved = wait ? await save(last) : true;
+    next.disabled = false;
+    if (!saved) return;
+    if (last) return location.assign('/contact/sent/');
+    if (!wait && form.elements.email.value) save(false);
+    show(at + 1);
+  });
+  // Tapping an answer moves on. Arrow keys only change the choice.
+  form.addEventListener('click', (event) => {
+    if (event.target.type === 'radio' && event.detail) setTimeout(() => form.requestSubmit(next), 150);
+  });
+  back.addEventListener('click', () => show(at - 1));
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[commandfor=enquiry]');
+    if (button) button.getAttribute('command') === 'close' ? dialog.close() : open();
+  });
+
+  // Links such as /contact/#service=websites/business-site&message=Hello open with those answers filled in.
+  if (location.hash.includes('=')) {
+    for (const [key, value] of new URLSearchParams(location.hash.slice(1))) {
+      const input = form.elements[key];
+      if (!input) continue;
+      input.value = value;
+      if (key === 'service' && input.value !== value) {
+        form.elements.topic.value = value;
+        steps.shift().remove();
+      }
+    }
+    open();
+  } else show(0);
+</script>

@@ -10,8 +10,11 @@
     "build": "astro build",
     "preview": "astro build && wrangler d1 migrations apply DB --local && wrangler dev",
     "check": "astro check",
-    "deploy": "astro build && wrangler deploy && wrangler d1 migrations apply DB --remote",
-    "enquiries": "wrangler d1 execute DB --remote --command \"SELECT created_at, name, email, service, budget, message FROM enquiries ORDER BY id DESC LIMIT 50\""
+    "deploy": "npm test && astro build && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "test": "node --test worker/worker.test.js",
+    "leads": "wrangler d1 execute DB --remote --command \"SELECT created_at, grade, status, name, email, phone, service, timeline, budget, call_time, message, source FROM enquiries WHERE grade <> 'spam' ORDER BY score DESC, id DESC LIMIT 50\"",
+    "leads:cleanup": "wrangler d1 execute DB --remote --command \"DELETE FROM enquiries WHERE created_at < datetime('now', '-12 months') OR (status = 'partial' AND created_at < datetime('now', '-90 days'))\"",
+    "leads:hot": "wrangler d1 execute DB --remote --command \"SELECT created_at, grade, status, name, email, phone, service, timeline, budget, call_time, message, source FROM enquiries WHERE grade = 'hot' ORDER BY id DESC LIMIT 50\""
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
