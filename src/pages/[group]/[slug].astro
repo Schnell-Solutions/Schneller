@@ -1,0 +1,85 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import Button from '../../components/Button.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { getPackages, priceOf } from '../../content';
+import { site } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getPackages()).map((pack) => ({ params: { group: pack.family.id, slug: pack.slug }, props: { pack } }));
+}
+const { pack } = Astro.props;
+const family = pack.family.data;
+const fullName = `${family.name}: ${pack.name}`;
+const service = await getEntry(family.service);
+const others = (await getPackages()).filter((p) => p.family.data.service.id === service.id && p.href !== pack.href);
+const sameFamily = (p: (typeof others)[number]) => p.family.id === pack.family.id;
+const related = [...others.filter(sameFamily), ...others.filter((p) => !sameFamily(p))].slice(0, 3);
+const description = [family.promise, pack.summary, pack.price && `${pack.price}.`].filter(Boolean).join(' ');
+const steps = [
+  ['Free call', 'Tell us the result you need. We listen, ask questions and suggest the right package.'],
+  ['Proposal', 'You get a clear scope, timeline and price in writing before any work starts.'],
+  ['Delivery', 'We do the work on the agreed dates and keep you updated.'],
+  ['Results report', 'We show you what changed: enquiries, reach, uptime or sales.'],
+];
+const faqs = [
+  ['How much does it cost?', `${pack.price ?? 'We quote each project after a free call'}. Every package is tailored, so ask us for an exact quote.`],
+  ['How long does it take?', 'We agree a timeline in the proposal before work starts, and we keep to it.'],
+  ['Can I combine this with other services?', `Yes. ${site.name} handles websites, content, networks and security as one team, so nothing falls between suppliers.`],
+  ['How do we get started?', 'Send us a message. We arrange a free call, listen to what you need and send a written proposal.'],
+];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: fullName, serviceType: family.name, description: pack.summary,
+  areaServed: 'KE', provider: { '@type': 'Organization', name: site.name, legalName: site.legalName, url: Astro.site },
+};
+---
+<Base title={`${fullName} | ${site.name}`} description={description} cta={false}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="landing-hero wrap">
+    <div>
+      <p class="label"><a href={`/expertise/${service.id}/`}>{service.data.short}</a><span>{fullName}</span></p>
+      <h1 class="t1">{family.headline}</h1>
+      <p class="lede">{pack.summary}</p>
+      <p class="price">{priceOf(pack)}</p>
+      <div class="actions"><Button href="#enquire">Get a quote</Button><Button href="#included" variant="quiet">What you get</Button></div>
+    </div>
+    <div class="landing-hero__art"><Art name={family.art} /></div>
+  </section>
+
+  <section class="section wrap split" id="included">
+    <div><h2 class="t2">What you get</h2><p class="muted">{family.promise}</p></div>
+    <ul class="lines lines--large">{pack.includes.map((item) => <li>{item}</li>)}</ul>
+  </section>
+
+  <section class="section wrap">
+    <h2 class="t2">Who it’s for</h2>
+    <ul class="signs">{family.who.map((w) => <li>{w}</li>)}</ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="t2">How it works</h2>
+      <ol class="steps">{steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section wrap split">
+    <h2 class="t2">Common questions</h2>
+    <div class="faqs">{faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+
+  <section class="section wrap split" id="enquire">
+    <div><h2 class="t2">Get a quote</h2><p class="muted">For {fullName}. Or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
+    <EnquiryForm service={`${pack.family.id}/${pack.slug}`} />
+  </section>
+
+  <section class="section wrap split">
+    <h2 class="t2">You might also need</h2>
+    <ul class="lines lines--links">
+      {related.map((p) => <li><a href={p.href}><span>{p.family.data.name}: {p.name}</span><small>{priceOf(p)}</small></a></li>)}
+      <li><a href={`/expertise/${service.id}/`}><span>All of {service.data.name}</span><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a></li>
+    </ul>
+  </section>
+</Base>

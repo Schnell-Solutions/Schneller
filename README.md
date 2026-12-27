@@ -17,12 +17,14 @@ npm run preview   # the real thing: built site, Worker and a local database
 | To change | Edit |
 | --- | --- |
 | A service landing page | `src/content/services/*.md` |
+| A package or its price | `src/content/packages/*.md` |
 | A case study | `src/content/work/*.md` |
 | An article | `src/content/journal/*.md` |
 | Email, location, social links, menu | `src/site.ts` |
 | Colours, type, spacing | `src/styles/global.css` |
 
 - The file name is the address: `src/content/work/new-project.md` becomes `/work/new-project/`.
+- Each file in `packages` is a family. Its packages become pages such as `/websites/business-site/`. Only public "From KES" prices are accepted, never minimum fees.
 - `draft: true` at the top of a case study or article takes it off the site.
 - To use a photo in place of a drawing, put it in `src/content/work/images/` and add `image: ./images/photo.jpg` to the case study. It is resized and compressed for you.
 

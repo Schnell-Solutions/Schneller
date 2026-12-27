@@ -2,6 +2,7 @@
 import Button from './Button.astro';
 import { getServices } from '../content';
 import { site } from '../site';
+/** service: what the enquiry is about, saved with the message. Leave it out to let people choose. */
 interface Props { service?: string }
 const { service } = Astro.props;
 const services = service ? [] : await getServices();

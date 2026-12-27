@@ -6,7 +6,7 @@ import Button from '../../components/Button.astro';
 import EnquiryForm from '../../components/EnquiryForm.astro';
 import PostCard from '../../components/PostCard.astro';
 import WorkCard from '../../components/WorkCard.astro';
-import { getServices, getWork } from '../../content';
+import { getPackages, getServices, getWork, priceOf } from '../../content';
 import { site } from '../../site';
 
 export async function getStaticPaths() {
@@ -15,6 +15,8 @@ export async function getStaticPaths() {
 const { service } = Astro.props;
 const { data } = service;
 const projects = (await getWork()).filter((p) => p.data.service.id === service.id).slice(0, 3);
+const packages = (await getPackages()).filter((p) => p.family.data.service.id === service.id);
+const families = [...new Set(packages.map((p) => p.family))];
 const article = data.article && (await getEntry(data.article));
 const others = (await getServices()).filter((s) => s.id !== service.id);
 const schema = {
@@ -43,6 +45,20 @@ const schema = {
     <h2 class="t2">What’s included</h2>
     <ul class="included">{data.includes.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}</ul>
   </section>
+
+  {packages.length > 0 && (
+    <section class="section wrap split" id="packages">
+      <div><h2 class="t2">Packages and prices</h2><p class="muted">Every package is tailored, so ask us for an exact quote.</p></div>
+      <div class="families">
+        {families.map((family) => (
+          <div>
+            <h3 class="label">{family.data.name}</h3>
+            <ul class="lines lines--links">{packages.filter((p) => p.family === family).map((p) => <li><a href={p.href}><span>{p.name}</span><small>{priceOf(p)}</small></a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   <section class="band">
     <div class="wrap">

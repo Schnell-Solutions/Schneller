@@ -11,5 +11,12 @@ export const getPosts = async () =>
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
 
+export const getPackages = async () =>
+  (await getCollection('packages'))
+    .sort((a, b) => a.data.order - b.data.order)
+    .flatMap((family) => family.data.packages.map((p) => ({ ...p, family, href: `/${family.id}/${p.slug}/` })));
+
+export const priceOf = (p: { price?: string }) => p.price ?? 'Quoted per project';
+
 export const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

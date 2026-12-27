@@ -59,4 +59,28 @@ const journal = defineCollection({
   }),
 });
 
-export const collections = { services, work, journal };
+/** One file per family. Each package in it becomes a page at /<file name>/<slug>/. */
+const packages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/packages' }),
+  schema: z.object({
+    name: z.string(),
+    service: reference('services'),
+    order: z.number(),
+    art: z.string(),
+    headline: z.string(),
+    promise: z.string(),
+    who: z.array(z.string()),
+    packages: z.array(
+      z.object({
+        slug: z.string(),
+        name: z.string(),
+        /** Public "From KES" prices only: minimum fees stay private. Without one the page says "Quoted per project". */
+        price: z.string().regex(/^From KES [\d,]+/).optional(),
+        summary: z.string(),
+        includes: z.array(z.string()).min(1),
+      }),
+    ),
+  }),
+});
+
+export const collections = { services, work, journal, packages };
