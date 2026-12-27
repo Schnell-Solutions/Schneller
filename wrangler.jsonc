@@ -14,8 +14,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Contact form messages. The first "npm run deploy" creates the database and adds its id here.
-  "d1_databases": [{ "binding": "DB", "database_name": "schneller-enquiries" }],
+  // Contact form messages.
+  "d1_databases": [{ "binding": "DB", "database_name": "schneller-enquiries", "database_id": "a8741301-8de9-4c66-9db7-5c41ced87c07" }],
   // At most 5 messages a minute from one address.
   "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   "observability": { "enabled": true }
