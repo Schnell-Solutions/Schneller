@@ -1,0 +1,14 @@
+---
+// Filters cards by their data-group using radio buttons and :has(). No JavaScript.
+interface Props { label: string; options: { id: string; label: string }[] }
+const { label, options } = Astro.props;
+const css = options
+  .map((o) => `body:has(#f-${o.id}:checked) [data-group]:not([data-group="${o.id}"])`)
+  .join(',') + '{display:none}';
+---
+<fieldset class="chips filter">
+  <legend class="sr-only">{label}</legend>
+  <label class="chip"><input type="radio" name="filter" id="f-all" checked autocomplete="off" /><span>All</span></label>
+  {options.map((o) => <label class="chip"><input type="radio" name="filter" id={`f-${o.id}`} autocomplete="off" /><span>{o.label}</span></label>)}
+</fieldset>
+<style is:inline set:html={css}></style>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Filter from '../../components/Filter.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../content';
+const posts = await getPosts();
+const options = [...new Set(posts.map((p) => p.data.category))].sort().map((c) => ({ id: c.toLowerCase(), label: c }));
+---
+<Base title="Journal | Schneller" description="Practical guides to software, AI, networks, branding, online growth and planning technology investments.">
+  <section class="page-hero wrap"><h1 class="t1">Our evolving thoughts, ideas and perspectives</h1></section>
+  <section class="wrap">
+    <Filter label="Filter articles by category" options={options} />
+    <div class="post-grid">{posts.map((post) => <PostCard post={post} />)}</div>
+  </section>
+</Base>

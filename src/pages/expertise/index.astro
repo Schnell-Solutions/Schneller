@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import Button from '../../components/Button.astro';
+import { getServices } from '../../content';
+const services = await getServices();
+---
+<Base title="Services | Schneller" description="Software and web development, AI automation, IT infrastructure, creative production, online growth and IT consulting from one team in Nairobi.">
+  <section class="page-hero wrap">
+    <h1 class="t1">Software, technology and creative work. Together from day one.</h1>
+    <p class="lede">We combine technical expertise, creative thinking and business understanding to help organisations become more efficient, competitive and visible.</p>
+  </section>
+  <div class="wrap">
+    {services.map((s) => (
+      <section class="service-row">
+        <div class="service-row__art"><Art name={s.data.art} /></div>
+        <div>
+          <h2 class="t2">{s.data.name}</h2>
+          <p class="service-row__text">{s.data.lede}</p>
+          <Button href={`/expertise/${s.id}/`} variant="quiet">Explore {s.data.short}</Button>
+        </div>
+        <ul class="lines">{s.data.includes.map((i) => <li>{i.title}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+</Base>

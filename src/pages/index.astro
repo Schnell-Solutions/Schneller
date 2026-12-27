@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { getServices, getWork } from '../content';
+import { site } from '../site';
+const services = await getServices();
+const work = await getWork();
+const organisation = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: site.name, legalName: site.legalName, url: Astro.site, email: site.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'Nairobi', addressCountry: 'KE' },
+};
+---
+<Base title="Schneller | Software, AI, IT and creative services in Nairobi" description="Software, AI automation, IT infrastructure, creative production and consulting for growing organisations, carried by one team in Nairobi, Kenya.">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />
+  <section class="hero wrap">
+    <h1>Build fast<svg class="mark mark--fast" viewBox="5 6 134 77" aria-hidden="true"><use href="#ball"></use></svg><br />Stay secure<svg class="mark" viewBox="0 0 2 2" aria-hidden="true"><circle cx="1" cy="1" r="1"></circle></svg></h1>
+    <div class="hero__meta">
+      <p class="lede">We empower businesses with accessible, reliable and innovative solutions that simplify operations, strengthen their brand and create opportunities for growth.</p>
+      <div class="actions"><Button href="/contact/">Start a project</Button><Button href="/expertise/" variant="quiet">See our services</Button></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section__head">
+      <h2 class="t2">Schneller creates the digital systems growing organisations run on. Software, AI, infrastructure, creative production and consulting, carried by one team from direction to build.</h2>
+      <Button href="/work/" variant="quiet">See all work</Button>
+    </div>
+    <div class="work-grid work-grid--lead">{work.slice(0, 5).map((project) => <WorkCard project={project} />)}</div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section__head">
+      <h2 class="t2">Six services that work on their own, and better together.</h2>
+      <Button href="/expertise/" variant="quiet">Compare services</Button>
+    </div>
+    <ul class="service-cards">
+      {services.map((s) => (
+        <li><a href={`/expertise/${s.id}/`}><h3 class="t3">{s.data.name}</h3><p>{s.data.summary}</p><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section wrap split">
+    <h2 class="t2">We work closely with teams who need clarity, reliable delivery and a true partner.</h2>
+    <ul class="clients">{work.map((p) => <li><a href={`/work/${p.id}/`}>{p.data.client}</a></li>)}</ul>
+  </section>
+</Base>

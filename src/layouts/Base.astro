@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import Sprite from '../components/Sprite.astro';
+import Logo from '../components/Logo.astro';
+import Button from '../components/Button.astro';
+import { nav, site } from '../site';
+import { getServices } from '../content';
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Hide the footer call to action on pages that already end with a form. */
+  cta?: boolean;
+  type?: 'website' | 'article';
+}
+const { title, description, noindex = false, cta = true, type = 'website' } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const services = await getServices();
+const current = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <meta name="theme-color" content="#151513" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Sprite />
+    <header class="header">
+      <a class="header__logo" href="/" aria-label="Schneller home"><Logo /></a>
+      <nav class="header__nav" aria-label="Main">
+        {nav.map((item) => <a href={item.href} aria-current={current(item.href)}>{item.label}</a>)}
+        <a class="header__cta" href="/contact/" aria-current={current('/contact/')}>Contact</a>
+      </nav>
+      <button class="header__toggle" type="button" popovertarget="menu">Menu</button>
+    </header>
+
+    <div class="menu" id="menu" popover>
+      <div class="menu__bar">
+        <a class="header__logo" href="/" aria-label="Schneller home"><Logo /></a>
+        <button class="header__toggle" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
+      </div>
+      <nav aria-label="Menu">
+        {nav.map((item) => (
+          <>
+            <a href={item.href} aria-current={current(item.href)}>{item.label}</a>
+            {item.href === '/expertise/' && (
+              <ul>{services.map((s) => <li><a href={`/expertise/${s.id}/`} aria-current={current(`/expertise/${s.id}/`)}>{s.data.name}</a></li>)}</ul>
+            )}
+          </>
+        ))}
+        <a href="/contact/" aria-current={current('/contact/')}>Contact</a>
+      </nav>
+    </div>
+
+    <main id="main"><slot /></main>
+
+    <footer class="footer">
+      {cta && (
+        <div class="footer__cta">
+          <h2 class="t1">Let’s explore what’s next</h2>
+          <Button href="/contact/">Start a project</Button>
+        </div>
+      )}
+      <div class="footer__links">
+        <nav aria-label="Services"><h2 class="label">Services</h2>{services.map((s) => <a href={`/expertise/${s.id}/`}>{s.data.name}</a>)}</nav>
+        <nav aria-label="Company"><h2 class="label">Company</h2>{nav.map((item) => <a href={item.href}>{item.label}</a>)}<a href="/contact/">Contact</a></nav>
+        <div><h2 class="label">Get in touch</h2><a href={`mailto:${site.email}`}>{site.email}</a><p>{site.location}</p>{site.socials.map((s) => <a href={s.url} rel="me">{s.name}</a>)}</div>
+      </div>
+      <div class="footer__end"><Logo /><p>© {new Date().getFullYear()} {site.legalName}</p></div>
+    </footer>
+
+    <!-- Browsers that support it load the next page as soon as someone points at a link. -->
+    <script is:inline type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+  </body>
+</html>

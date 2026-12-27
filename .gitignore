@@ -1,29 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.wrangler/
+
 # Secrets
 .env
 .env.*
 !.env.example
+.dev.vars*
 
-# Virtual environment
-.venv/
-venv/
-
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Database
-*.sqlite3
-
-# Django uploads and collected static files
-media/
-staticfiles/
-
-# Logs and test output
+# Logs, editor and OS files
 *.log
-.coverage
-htmlcov/
-
-# Editor and OS files
 .idea/
 .vscode/
 .DS_Store

@@ -1,0 +1,78 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import Button from '../../components/Button.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import PostCard from '../../components/PostCard.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getServices, getWork } from '../../content';
+import { site } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getServices()).map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+const { service } = Astro.props;
+const { data } = service;
+const projects = (await getWork()).filter((p) => p.data.service.id === service.id).slice(0, 3);
+const article = data.article && (await getEntry(data.article));
+const others = (await getServices()).filter((s) => s.id !== service.id);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: data.name, description: data.description,
+  areaServed: 'KE', provider: { '@type': 'Organization', name: site.name, legalName: site.legalName, url: Astro.site },
+};
+---
+<Base title={`${data.name} | Schneller`} description={data.description} cta={false}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="landing-hero wrap">
+    <div>
+      <p class="label">{data.name}</p>
+      <h1 class="t1">{data.headline}</h1>
+      <p class="lede">{data.lede}</p>
+      <div class="actions"><Button href="#enquire">Talk to us</Button><Button href="#included" variant="quiet">What’s included</Button></div>
+    </div>
+    <div class="landing-hero__art"><Art name={data.art} /></div>
+  </section>
+
+  <section class="section wrap">
+    <h2 class="t2">Does this sound familiar?</h2>
+    <ul class="signs">{data.signs.map((s) => <li>{s}</li>)}</ul>
+  </section>
+
+  <section class="section wrap split" id="included">
+    <h2 class="t2">What’s included</h2>
+    <ul class="included">{data.includes.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}</ul>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 class="t2">How we work</h2>
+      <ol class="steps">{data.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  {projects.length > 0 && (
+    <section class="section wrap">
+      <div class="section__head"><h2 class="t2">Related work</h2><Button href="/work/" variant="quiet">See all work</Button></div>
+      <div class="work-grid">{projects.map((project) => <WorkCard project={project} />)}</div>
+    </section>
+  )}
+
+  <section class="section wrap split">
+    <h2 class="t2">Common questions</h2>
+    <div class="faqs">{data.faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </section>
+
+  <section class="section wrap split" id="enquire">
+    <div><h2 class="t2">Tell us what you’re planning</h2><p class="muted">Or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p></div>
+    <EnquiryForm service={service.id} />
+  </section>
+
+  <section class="section wrap split">
+    <h2 class="t2">Keep exploring</h2>
+    <div>
+      {article && !article.data.draft && <PostCard post={article} heading="h3" />}
+      <ul class="lines lines--links">{others.map((o) => <li><a href={`/expertise/${o.id}/`}>{o.data.name}<svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></a></li>)}</ul>
+    </div>
+  </section>
+</Base>

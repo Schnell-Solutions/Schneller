@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { site } from '../../site';
+---
+<Base title="Contact | Schneller" description="Tell us what you are planning. We work with organisations across Kenya, remotely or on-site, from our base in Nairobi." cta={false}>
+  <section class="page-hero wrap">
+    <h1 class="t1">Let’s collaborate on what matters to you</h1>
+    <p class="lede">Tell us what you are planning, and we will respond within 24 hours.</p>
+  </section>
+  <section class="wrap split">
+    <dl class="facts">
+      <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>Based in</dt><dd>{site.location}</dd></div>
+      <div><dt>Working</dt><dd>Across Kenya, remotely or on-site</dd></div>
+      {site.socials.map((s) => <div><dt>{s.name}</dt><dd><a href={s.url} rel="me">{s.url.replace(/^https?:\/\/(www\.)?/, '')}</a></dd></div>)}
+    </dl>
+    <EnquiryForm />
+  </section>
+</Base>

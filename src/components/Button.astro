@@ -1,0 +1,6 @@
+---
+interface Props { href?: string; variant?: 'solid' | 'quiet' }
+const { href, variant = 'solid' } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class:list={['btn', variant === 'quiet' && 'btn--quiet']} href={href} type={href ? undefined : 'submit'}><slot /><svg class="icon" aria-hidden="true"><use href="#arrow"></use></svg></Tag>

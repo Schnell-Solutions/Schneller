@@ -1,0 +1,51 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Art from '../../components/Art.astro';
+import Button from '../../components/Button.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getWork } from '../../content';
+
+export async function getStaticPaths() {
+  return (await getWork()).map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const service = await getEntry(data.service);
+const rest = (await getWork()).filter((p) => p.id !== project.id);
+const same = (p: (typeof rest)[number]) => p.data.service.id === data.service.id;
+const related = [...rest.filter(same), ...rest.filter((p) => !same(p))].slice(0, 3);
+---
+<Base title={`${data.title} | Schneller case study`} description={data.summary} type="article">
+  <section class="project-hero wrap">
+    <div>
+      <p class="label"><a href="/work/">Work</a><a href={`/expertise/${service.id}/`}>{service.data.short}</a></p>
+      <h1 class="t1">{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+    </div>
+    <div class="tile" style={`--accent:${data.accent}`}>
+      {data.image ? <Image src={data.image} alt="" widths={[600, 1200, 1800]} sizes="(min-width: 62rem) 50vw, 100vw" loading="eager" fetchpriority="high" /> : <Art name={data.art} />}
+    </div>
+  </section>
+
+  {data.outcomes.length > 0 && (
+    <section class="wrap"><ul class="outcomes">{data.outcomes.map((o) => <li><strong>{o.figure}</strong><p>{o.text}</p></li>)}</ul></section>
+  )}
+
+  <section class="section wrap split split--article">
+    <dl class="facts">
+      <div><dt>Client</dt><dd>{data.client}</dd></div>
+      <div><dt>Year</dt><dd>{data.year}</dd></div>
+      {Object.entries(data.specs).map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+      {data.liveLink && <div><dt>Website</dt><dd><a href={data.liveLink}>{new URL(data.liveLink).host}</a></dd></div>}
+    </dl>
+    <div class="prose"><Content /></div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section__head"><h2 class="t2">More case studies</h2><Button href="/work/" variant="quiet">See all work</Button></div>
+    <div class="work-grid">{related.map((p) => <WorkCard project={p} />)}</div>
+  </section>
+</Base>

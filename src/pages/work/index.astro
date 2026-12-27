@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Filter from '../../components/Filter.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getServices, getWork } from '../../content';
+const work = await getWork();
+const used = new Set(work.map((p) => p.data.service.id));
+const options = (await getServices()).filter((s) => used.has(s.id)).map((s) => ({ id: s.id, label: s.data.short }));
+---
+<Base title="Work | Schneller" description="Case studies in software, AI automation, infrastructure, branding, online growth and IT consulting.">
+  <section class="page-hero wrap"><h1 class="t1">The work we do and the organisations we help</h1></section>
+  <section class="wrap">
+    <Filter label="Filter work by service" options={options} />
+    <div class="work-grid work-grid--all">{work.map((project) => <WorkCard project={project} heading="h2" />)}</div>
+  </section>
+</Base>

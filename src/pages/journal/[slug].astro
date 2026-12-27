@@ -1,0 +1,34 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/Button.astro';
+import PostCard from '../../components/PostCard.astro';
+import { formatDate, getPosts, getServices } from '../../content';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const services = await getServices();
+const service = services.find((s) => s.data.article?.id === post.id) ?? services.find((s) => s.data.short === data.category || s.data.short.startsWith(data.category));
+const rest = (await getPosts()).filter((p) => p.id !== post.id);
+const same = (p: (typeof rest)[number]) => p.data.category === data.category;
+const related = [...rest.filter(same), ...rest.filter((p) => !same(p))].slice(0, 3);
+---
+<Base title={`${data.title} | Schneller`} description={data.excerpt} type="article">
+  <article class="wrap article">
+    <header>
+      <p class="label"><a href="/journal/">Journal</a><span>{data.category}</span><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time></p>
+      <h1 class="t1">{data.title}</h1>
+      <p class="lede">{data.excerpt}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    {service && <aside class="article__next"><h2 class="t3">{service.data.headline}</h2><p>{service.data.lede}</p><Button href={`/expertise/${service.id}/`}>Explore {service.data.short}</Button></aside>}
+  </article>
+  <section class="section wrap">
+    <div class="section__head"><h2 class="t2">Keep reading</h2><Button href="/journal/" variant="quiet">See all articles</Button></div>
+    <div class="post-grid post-grid--three">{related.map((p) => <PostCard post={p} heading="h3" />)}</div>
+  </section>
+</Base>

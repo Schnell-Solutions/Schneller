@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import { getServices, getWork } from '../content';
+const services = await getServices();
+const work = await getWork();
+const team = [
+  ['Managing Director / Business Development', 'Direction and growth'],
+  ['Technical Lead, Networking & Infrastructure', 'Networks and security'],
+  ['Web Developer / Software', 'Web and applications'],
+  ['Creative Designer', 'Branding and media'],
+  ['Digital Marketing Specialist', 'Marketing and SEO'],
+  ['IT Support / Systems Administrator', 'Systems and support'],
+];
+---
+<Base title="About | Schneller" description="Schneller Media & Technologies is an integrated digital solutions, technology and creative agency based in Nairobi, Kenya, established in 2025.">
+  <section class="page-hero wrap"><h1 class="t1">Digital, technical and creative solutions that make a lasting difference</h1></section>
+
+  <section class="wrap split">
+    <ul class="outcomes outcomes--stack">
+      <li><strong>2025</strong><p>The year we were established</p></li>
+      <li><strong>{services.length}</strong><p>Service areas</p></li>
+      <li><strong>{work.length}</strong><p>Projects in our portfolio</p></li>
+    </ul>
+    <div class="statement">
+      <p>Schneller Media & Technologies is an integrated digital solutions, technology and creative agency providing end-to-end services across software engineering, AI automation, IT infrastructure, creative production, printing and online business development.</p>
+      <p>We combine technical expertise, creative thinking and business understanding to help organisations become more efficient, competitive and visible in an increasingly digital economy.</p>
+      <Button href="/expertise/" variant="quiet">See our services</Button>
+    </div>
+  </section>
+
+  <section class="section wrap pair">
+    <div><h2 class="label">Our mission</h2><p>To empower businesses through accessible, reliable and innovative digital, technical and creative solutions that simplify operations, strengthen their brand presence and create measurable opportunities for growth.</p></div>
+    <div><h2 class="label">Our vision</h2><p>To become a trusted digital transformation and creative partner for businesses and organisations, delivering technology and media solutions that make a lasting difference.</p></div>
+  </section>
+
+  <section class="section wrap split">
+    <h2 class="t2">One team, from direction to delivery</h2>
+    <dl class="facts facts--team">{team.map(([role, area]) => <div><dt>{role}</dt><dd>{area}</dd></div>)}</dl>
+  </section>
+</Base>
