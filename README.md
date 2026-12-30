@@ -11,9 +11,10 @@ Needs Node 22.23.4 or later.
 | `npm install` | Once, after downloading the project |
 | `npm run dev` | Live preview while you edit, at http://localhost:4321. Enquiries don't send here |
 | `npm run preview` | The full site with a test database, at http://localhost:8787 |
+| `npm run audit:pages` | Opens every page and checks accessibility, links, errors and search tags. Needs `npm run preview` running |
 | `npm run deploy` | Tests, builds and publishes to schneller.solutions. Run `npx wrangler login` first |
 
-Saving a file or pushing to GitHub does not change the live site. Only `npm run deploy` does.
+Saving a file or pushing to GitHub does not change the live site. Only `npm run deploy` does. GitHub runs the tests and the page checks on every pull request.
 
 ## Where to edit things
 

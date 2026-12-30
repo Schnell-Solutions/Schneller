@@ -12,6 +12,7 @@
     "check": "astro check",
     "deploy": "npm test && astro build && wrangler d1 migrations apply DB --remote && wrangler deploy",
     "test": "node --test worker/worker.test.js",
+    "audit:pages": "node scripts/audit.js",
     "leads": "wrangler d1 execute DB --remote --command \"SELECT created_at, grade, status, name, email, phone, service, timeline, budget, call_time, message, source FROM enquiries WHERE grade <> 'spam' ORDER BY score DESC, id DESC LIMIT 50\"",
     "leads:cleanup": "wrangler d1 execute DB --remote --command \"DELETE FROM enquiries WHERE created_at < datetime('now', '-12 months') OR (status = 'partial' AND created_at < datetime('now', '-90 days'))\"",
     "leads:hot": "wrangler d1 execute DB --remote --command \"SELECT created_at, grade, status, name, email, phone, service, timeline, budget, call_time, message, source FROM enquiries WHERE grade = 'hot' ORDER BY id DESC LIMIT 50\""
@@ -22,6 +23,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "typescript": "^6.0.3",
     "wrangler": "^4.177.0"
   }
